@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/studies.css">
   <link rel="stylesheet" href="css/experiments.css">
   <link rel="stylesheet" href="css/figures.css">
+  <link rel="stylesheet" href="css/illustrations.css">
 </head>
 <body>
   <a class="skip" href="#essay">跳至正文</a>
@@ -183,6 +184,38 @@
         </ol>
         <p>各例都能单独运行。下载后用 <code>python 文件名.py</code> 运行脚本，或在 Jupyter 中打开笔记本。</p>
         <p>标注 NumPy 的案例，先运行 <code>python -m pip install numpy</code>。浮点计算的末位可能略有差异。</p>
+      </nav>
+    </details>
+    <details class="rail-group" name="folio-index" id="scene-index">
+      <summary>场景图解<span class="rail-issue">25 幅</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5.5 3 5 5-5 5"/></svg></summary>
+      <nav class="index-body" aria-label="按场景查找正文插图">
+        <ol>
+          <li><a href="#scene-tension"><span>01</span>弦段两端的拉力</a></li>
+          <li><a href="#scene-drum"><span>02</span>鼓心和鼓边的音色</a></li>
+          <li><a href="#scene-flux"><span>03</span>金属里的热流</a></li>
+          <li><a href="#scene-blur"><span>04</span>灯塔的高斯模糊</a></li>
+          <li><a href="#scene-residue"><span>05</span>用正负号筛余数</a></li>
+          <li><a href="#scene-theta"><span>06</span>高斯和的两种算法</a></li>
+          <li><a href="#scene-echo"><span>07</span>山谷里的回声</a></li>
+          <li><a href="#scene-peak"><span>08</span>窄脉冲的能量</a></li>
+          <li><a href="#scene-book"><span>09</span>书本的两次旋转</a></li>
+          <li><a href="#scene-edge"><span>10</span>脉冲边缘的尖峰</a></li>
+          <li><a href="#scene-envelope"><span>11</span>传感器的两种节奏</a></li>
+          <li><a href="#scene-lap"><span>12</span>铁环展开的路径</a></li>
+          <li><a href="#scene-wheel"><span>13</span>录像里倒转的车轮</a></li>
+          <li><a href="#scene-maximum"><span>14</span>合成最亮的一帧</a></li>
+          <li><a href="#scene-strata"><span>15</span>地震回波与深度</a></li>
+          <li><a href="#scene-machine"><span>16</span>电机的传感器</a></li>
+          <li><a href="#scene-prefix"><span>17</span>无线信号的回声</a></li>
+          <li><a href="#scene-focus"><span>18</span>波峰何时相遇</a></li>
+          <li><a href="#scene-points"><span>19</span>模 5 的七个点</a></li>
+          <li><a href="#scene-haar"><span>20</span>用小波拆开灯塔</a></li>
+          <li><a href="#scene-sums"><span>21</span>数对的和与平方和</a></li>
+          <li><a href="#scene-rope"><span>22</span>词的位置与夹角</a></li>
+          <li><a href="#scene-shift"><span>23</span>短响的两种变化</a></li>
+          <li><a href="#scene-tubes"><span>24</span>寻找最亮的细管</a></li>
+          <li><a href="#scene-mirror"><span>25</span>左右拨弦的频谱</a></li>
+        </ol>
       </nav>
     </details>
     <nav class="rail-jumps" aria-label="快速查阅">
@@ -485,6 +518,11 @@
         <p>弦长、张力和材料决定了弦能按哪些频率振动。在理想模型里，这些频率是基频的整数倍，对应的振动叫作<strong>谐波</strong>。一次拨弦实际激起了哪些谐波，各有多强，还得看手指拨在哪里。这就把问题分成两步，先找出允许的振型，再算每种振型的系数。</p>
         <p>1713 年，英国数学家布鲁克·泰勒研究了两端固定的琴弦。如果把弦拉成半个正弦波，松手后它就按这个形状上下振动。只要知道中点此刻的位移，就能算出弦上其他各点的位置。</p>
         <p>用手指拨弦时，弦被拉成两条直线，在指尖处形成一个尖角。松手后，这个尖角会怎么动？</p>
+        <figure class="margin-figure scene" id="scene-tension" aria-labelledby="scene-tension-title">
+          <strong class="scene-title" id="scene-tension-title">哪两股力把弦拉回来？</strong>
+          <svg class="scene-svg" viewBox="0 0 300 158" role="img" aria-label="放大隆起的一小段，左右的张力沿切线向外，水平方向抵消，竖直分量都向下。"></svg>
+          <figcaption>看隆起处标绿的一小段。两端的拉力都斜向下，水平分量抵消，竖直分量相加。弦向下凹时，合力就朝上。</figcaption>
+        </figure>
         <p>1747 年，达朗贝尔写出了描述琴弦振动的<strong>波动方程</strong>。用今天的记号，设 \(u(x,t)\) 是弦在位置 \(x\)、时刻 \(t\) 的竖直位移。弦弯得越厉害，一小段弦两端的张力在竖直方向上就越难抵消，这段弦的加速度也越大。</p>
         <div class="math-block next-to-study">$$u_{tt}=c^2u_{xx},\qquad c=\sqrt{F_0/\mu}.$$</div>
         <p>左边是加速度，右边的 \(u_{xx}\) 描述弦的弯曲程度。波速 \(c\) 取决于张力 \(F_0\) 和单位长度的质量 \(\mu\)。</p>
@@ -699,6 +737,21 @@ print(f"高度 {height:.4f}，还差 {1-height:.4f}")</code></pre>
           </div>
         </details>
         <p>把弦换成鼓膜，仍然可以问哪些形状受力后只改变振幅。鼓面有两个空间方向，要把两个方向的二阶导数相加，得到<strong>拉普拉斯算子</strong>。在圆形鼓膜上，有的振型会让一整条直径保持静止，有的会让一整圈保持静止。今天研究一个空间的形状怎样决定它的振动频率，属于<strong>谱几何</strong>。<a href="#trace-formula">第五章</a>会把问题倒过来，从频率推断长度。</p>
+        <figure class="figure-spread scene" id="scene-drum" aria-labelledby="scene-drum-title">
+          <div class="study-main">
+            <div class="scene-pair">
+              <div><img src="art/drum.webp" width="900" height="600" alt="鼓槌悬在一面木框鼓上方，绷紧的鼓皮由一圈铆钉固定。" loading="lazy" decoding="async"><span>绷紧的鼓皮</span></div>
+              <div><svg class="scene-svg" viewBox="0 0 300 200" role="img" aria-label="圆膜俯视图。两个半圆向相反方向运动，中间的直径不动。圆点表示敲击位置。"></svg><span>同一振型的俯视图</span></div>
+            </div>
+            <div class="scene-tools">
+              <div class="scene-options" role="group" aria-label="敲击位置"><button type="button" aria-pressed="false">鼓心</button><button type="button" aria-pressed="true">偏右</button><button type="button" aria-pressed="false">靠近鼓边</button></div>
+            </div>
+          </div>
+          <figcaption class="figure-note">
+            <strong id="scene-drum-title">为什么敲鼓心和敲边上听起来不同？</strong>
+            图中只看沿一条直径分成两半的振型。同一时刻，一侧向上，另一侧向下，分界线始终静止。<span class="plate-paragraph">在理想的点敲击模型里，敲得一样重，落槌处的振型值越接近零，这一振型的响应就越弱。试着把落点移到鼓心。</span><span class="scene-result" role="status">偏右敲击，这一振型能被激起。</span>
+          </figcaption>
+        </figure>
         <p class="chapter-sources">资料与延伸　<a href="https://scholarlycommons.pacific.edu/euler-works/101/">欧拉档案《无穷分析引论》第一卷</a> · <a href="https://tildesites.geneseo.edu/~johannes/euler.pdf">第八章英译节选，第 132、133、138 节</a> · <a href="https://mathshistory.st-andrews.ac.uk/Extras/Archibald_music_3/">麦克图特数学史档案中的弦振动之争</a> · <a href="https://www.math.rug.nl/bernoulli/vorigelezingen/lezing02/lezing02.pdf#page=4">泽曼讲座中的行波解与历史年表</a> · <a href="https://www.gresham.ac.uk/watch-now/euler-300th-anniversary-lecture">欧拉与复指数</a></p>
       </section>
 
@@ -730,6 +783,12 @@ print(f"高度 {height:.4f}，还差 {1-height:.4f}")</code></pre>
         </div>
         <h3 id="heat-balance">从热量守恒推导热方程</h3>
         <p>设铁环粗细均匀。沿弧长 \(s\) 量位置，温度记为 \(T(s,t)\)。在相同的距离内，温差越大，热流就越强。傅里叶定律把沿环的热流密度写成 \(q=-\kappa T_s\)，其中 \(\kappa\) 是导热系数，负号表示热从高温处流向低温处。</p>
+        <figure class="margin-figure scene" id="scene-flux" aria-labelledby="scene-flux-title">
+          <strong class="scene-title" id="scene-flux-title">中间这一小段在升温吗？</strong>
+          <svg class="scene-svg" viewBox="0 0 300 145" role="img" aria-label="三段等长金属从左到右排列，两支箭头表示由温差决定的热流。"></svg>
+          <label class="scene-slider"><span>中段温度</span><input type="range" min="30" max="70" step="5" value="40" aria-label="中段温度"><span class="scene-value">40 °C</span></label>
+          <figcaption>假设三段等长、材质相同。箭头越长，热流越强。把中间调到 50 °C，再看流入和流出的热量。<span class="scene-result" role="status">流入比流出多，中段升温。</span></figcaption>
+        </figure>
         <p>取一小段铁环。如果左端流入的热量比右端流出的多，这一段就升温。设单位体积升温一度需要的热量为 \(C\)。把净流入的热量除以体积和时间，再取极限，得到 \(CT_t=-q_s=\kappa T_{ss}\)。</p>
         <p>用角度 \(\theta=s/R\) 标记半径为 \(R\) 的圆环，方程变为 \(T_t=\alpha T_{\theta\theta}\)，其中 \(\alpha=\kappa/(CR^2)\)。沿环积分一周，右侧只剩首尾斜率之差，恰好为零。因此整圈的平均温度始终是 50&nbsp;°C。至于各处的温度要多久才接近这个平均值，还得看它们起初怎样分布。</p>
         <div class="derivation-block">
@@ -960,6 +1019,22 @@ k=5  振幅 0.0498  能量剩余 0.25%
         </div>
         <p>\(G_t\) 叫作<strong>热核</strong>。曲线下的面积始终为 1，方差是 \(2Dt\)。离考察点越近的初温，权重越大。对圆环，把直杆上的热核按周长平移整数圈，再把所有副本相加，热量就能从两个方向绕回来。</p>
         <p>举个图像处理的例子。把一行像素当作这根杆，在连续模型里取 \(D=1\) 像素²/秒。用标准差为 2 像素的高斯核模糊，相当于让热扩散 2 秒。再做一次相同的模糊，时间累加到 4 秒，总标准差只有 \(\sqrt{8}\approx 2.83\) 像素。两次相加的是方差。有限图像还需指定边缘怎样延拓，第三章的<a href="#circular">卷积实验</a>会让你看到首尾相接的后果。</p>
+        <figure class="figure-spread scene" id="scene-blur" aria-labelledby="scene-blur-title">
+          <div class="study-main">
+            <div class="scene-pair">
+              <div><canvas width="192" height="128" role="img" aria-label="灯塔版画的原图"></canvas><span>原图 · 192 × 128</span></div>
+              <div><canvas width="192" height="128" role="img" aria-label="对一行行、一列列的像素做高斯平均后的灯塔图"></canvas><span>扩散后的亮度</span></div>
+            </div>
+            <svg class="scene-svg" viewBox="0 0 480 82" role="img" aria-label="从灯室栏杆处横切一行，虚线是原始亮度，实线是模糊后的亮度。"></svg>
+            <div class="scene-tools">
+              <div class="scene-options" role="group" aria-label="每次扩散两秒"><button type="button" aria-pressed="false">原图</button><button type="button" aria-pressed="true">一次模糊</button><button type="button" aria-pressed="false">两次模糊</button><button type="button" aria-pressed="false">四次模糊</button></div>
+            </div>
+          </div>
+          <figcaption class="figure-note">
+            <strong id="scene-blur-title">为什么栏杆消失了，灯塔还在？</strong>
+            把同一幅<a href="art/beacon.webp">灯塔版画</a>缩成 192 × 128 像素。选“两次模糊”，细栏杆连成一片。塔身比栏杆宽得多，中心的亮度受边缘影响很小。<span class="plate-paragraph">橙色横线穿过灯室的栏杆。沿这一行绘出亮度，虚线是原始亮度，绿线是滤波后测得的亮度。图像边缘按镜像延伸。</span><span class="scene-result" role="status">扩散 2 秒，标准差为 2 像素。</span><span class="scene-return"><a href="#scene-haar">再用小波拆开这幅图</a></span>
+          </figcaption>
+        </figure>
         <h3 id="random-walk"><span class="folio-year">1810 · 概率论</span>随机游走为什么也会出现高斯分布？</h3>
         <p>1810 年，拉普拉斯研究了许多独立误差相加后，总误差怎样分布。即使每一次误差只有少数几种可能，累加后适当缩放，分布也可能接近一条高斯曲线。为什么这条曲线和热核一样？用一个简单的随机游走就能看出原因。</p>
         <p>从原点出发，每抛一次公平硬币，正面向右走一步，反面向左走一步。两步后，落在 \(-2,0,2\) 的概率分别是 \(1/4,1/2,1/4\)。要在下一步到达 \(x\)，必须从它左边或右边的相邻位置走过来。从左右邻点走向 \(x\) 的概率都是一半，所以新概率等于左右两点原有概率的平均值。</p>
@@ -1033,6 +1108,12 @@ k=5  振幅 0.0498  能量剩余 0.25%
         <p>从积分中能读出什么，取决于拿什么函数去乘。要挑出一个频率，傅里叶用正弦和余弦。要挑出一类整数，狄利克雷换掉了这组函数，却保留了同一个关键步骤，让不需要的项相互抵消。</p>
         <h3 id="dirichlet-primes"><span class="folio-year">1837 · 解析数论</span>狄利克雷怎样按余数筛选素数</h3>
         <p>13 和 19 都是素数，除以 4 却分别余 1 和 3。这两类素数是否都有无穷多个？1837 年，狄利克雷证明了更一般的结论。只要正整数 \(a,q\) 互素，等差数列 \(a,a+q,a+2q,\ldots\) 就含有无穷多个素数。</p>
+        <figure class="margin-figure scene" id="scene-residue" aria-labelledby="scene-residue-title">
+          <strong class="scene-title" id="scene-residue-title">正负号怎样筛出 13 和 19？</strong>
+          <svg class="scene-svg" viewBox="0 0 300 162" role="img" aria-label="两列分别列出 13 和 19 对应的特征标。相加时一列抵消，相减时另一列抵消。"></svg>
+          <div class="scene-options" role="group" aria-label="组合两个特征标"><button type="button" aria-pressed="true">相加</button><button type="button" aria-pressed="false">相减</button></div>
+          <figcaption>先选加法，再选减法。两种算法都要除以 2。留下的是整个余数类，像 9 这样的合数也能通过。<span class="scene-result" role="status">相加留下除以 4 余 1 的数。</span></figcaption>
+        </figure>
         <p>傅里叶用正交性从温度曲线里分离出某一阶。狄利克雷要从整数里分离出某一个余数类。以模 4 为例，定义两个函数。对奇数，\(\chi_0\) 恒等于 1，\(\chi_4\) 在余 1 时取 \(+1\)，余 3 时取 \(-1\)。对偶数，两者都取 0。把这两个函数相加或相减，再除以 2，就得到只在指定余数类上取 1 的函数。</p>
         <div class="math-block">
           $$\begin{aligned}
@@ -1059,6 +1140,12 @@ k=5  振幅 0.0498  能量剩余 0.25%
         <p>要一次处理所有素数，黎曼研究了一个既能按整数求和、又能按素数求积的函数。对 \(\Re s&gt;1\)，由整数分解的唯一性，</p>
         <div class="math-block">$$\zeta(s)=\sum_{n=1}^\infty n^{-s}=\prod_{p\ \mathrm{prime}}\frac{1}{1-p^{-s}}.$$</div>
         <p>取对数后，每个素数 \(p\) 分别贡献 \(p^{-s},\,p^{-2s}/2,\,p^{-3s}/3,\ldots\)。这正好对应给素数计一次、给素数的平方计半次、给立方计三分之一次。黎曼先研究这种加权计数，再扣除高次幂的贡献。由此得到的计数公式里出现了 \(\zeta(s)\) 的零点。要找到这些零点，得先把函数延伸到原级数收敛的区域之外。</p>
+        <figure class="margin-figure scene" id="scene-theta" aria-labelledby="scene-theta-title">
+          <strong class="scene-title" id="scene-theta-title">同一个和，两种算法</strong>
+          <svg class="scene-svg" viewBox="0 0 300 195" role="img" aria-label="上、下两幅茎叶图分别标出高斯函数在各个整数点的取值，横轴从负四到四。"></svg>
+          <div class="scene-options" role="group" aria-label="选择高斯和的参数"><button type="button" aria-pressed="true">t = ¼</button><button type="button" aria-pressed="false">t = 1</button><button type="button" aria-pressed="false">t = 4</button></div>
+          <figcaption>上图在整数处取样，下图在频率上取样。两图都把中间那一项画成 1。下图的和再乘以 1/√t，就和上图相等。图中只画出中间九项。<span class="scene-result" role="status">两种算法都得到约 2.0000。</span></figcaption>
+        </figure>
         <p>黎曼用到了一个和第二章的热核有关的恒等式。把同一个高斯函数沿直线每隔一个单位复制一次，再把它们相加，就得到一个周期函数。在原点求值，既能把所有副本的函数值直接相加，也能把它的傅里叶系数相加。这两种算法给出高斯函数的<strong>泊松求和公式</strong>。</p>
         <div class="math-block">
           $$\begin{aligned}
@@ -1287,6 +1374,23 @@ N=79  x=0.0393  过冲 8.95%  误差 0.0712</samp></div>
         <p>举个可以心算的例子。一个高度为 1、宽度为 \(T\)、以 0 为中心的矩形脉冲，频谱是 \(2\sin(\omega T/2)/\omega\)。在 \(\omega=0\) 取极限便是面积 \(T\)。第一对零点在 \(\pm 2\pi/T\)。把脉冲压短一半，这两个零点的间距就扩大一倍。</p>
         <h3 id="convolution">卷积为什么能变成乘法？</h3>
         <p>假设一个系统对单位脉冲的响应是 \(h\)。把输入平移，输出也同样平移。再假设各次响应能够线性相加，那么时刻 \(s\) 的输入 \(x(s)\) 对时刻 \(t\) 的贡献就是 \(x(s)h(t-s)\)。把所有时刻的贡献累加，就得到卷积。</p>
+        <figure class="figure-spread scene scene-echo" id="scene-echo" aria-labelledby="scene-echo-title">
+          <div class="study-main">
+            <div class="scene-echo-art">
+              <img src="art/echo.webp" width="900" height="600" alt="隔着湖面，一位徒步者朝对岸的陡崖呼喊。" loading="lazy" decoding="async">
+              <svg class="scene-svg" viewBox="0 0 300 200" role="img" aria-label="一条直达崖壁再原路返回的声路。"></svg>
+            </div>
+            <svg class="scene-svg" viewBox="0 0 480 91" role="img" aria-label="时间轴上较高的一簇短波是原声，矮一些的一簇是它被推迟的副本。"></svg>
+            <div class="scene-tools">
+              <label class="scene-slider"><span>距山崖</span><input type="range" min="85" max="340" step="17" value="170" aria-label="距山崖"><span class="scene-value">170 米</span></label>
+              <button type="button" class="scene-play" data-start="慢放声波往返"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L14 8 3 15Z"/></svg><span>慢放声波往返</span></button>
+            </div>
+          </div>
+          <figcaption class="figure-note">
+            <strong id="scene-echo-title">山崖把声音推迟了多久？</strong>
+            站在湖边呼喊，声音往返一次要走两倍的距离。这里取声速 340 米/秒，只保留一次反射，回声振幅取原声的一半。<span class="scene-result">往返 340 米，回声晚到 1 秒。</span><span class="plate-paragraph">褐色波形就是绿色波形缩小后向右移动的结果。两项相加，便是耳边收到的信号。图中用短脉冲代替喊声，动画以四分之一速度播放。</span><span class="scene-return"><a href="#scene-prefix">无线通信也会收到回声</a></span>
+          </figcaption>
+        </figure>
         <div class="derivation-block">
           <div class="derivation-title">计算 · 平移一次，只多出一个相位</div>
           <p>若 \(x,h\) 都绝对可积，便可以交换积分顺序。令 \(u=t-s\)，指数就拆成只含 \(s\) 和只含 \(u\) 的两个因子。</p>
@@ -1479,6 +1583,12 @@ assert np.allclose(y, np.convolve(x, h))</code></pre>
 
         <h3 id="lp"><span class="folio-year">1923 · 函数空间</span>从平方可积放宽到可积，会怎样？</h3>
         <p>卢津的猜想要求函数的平方可积。如果只要求绝对值可积，傅里叶部分和还能几乎处处收敛吗？先看看两种条件差在哪里。给定 \(1\le p&lt;\infty\)，若 \(|f|^p\) 的积分有限，就说 \(f\) 属于 \(L^p\)。在圆周上，记 \(\|f\|_p=\langle |f|^p\rangle^{1/p}\)。</p>
+        <figure class="margin-figure scene" id="scene-peak" aria-labelledby="scene-peak-title">
+          <strong class="scene-title" id="scene-peak-title">把同一份能量挤进更短的时间</strong>
+          <svg class="scene-svg" viewBox="0 0 300 151" role="img" aria-label="峰值上升时，矩形脉冲变窄。底部横条表示始终不变的平方积分。"></svg>
+          <div class="scene-options" role="group" aria-label="脉冲高度"><button type="button" aria-pressed="false">高 1</button><button type="button" aria-pressed="true">高 2</button><button type="button" aria-pressed="false">高 4</button><button type="button" aria-pressed="false">高 10</button></div>
+          <figcaption>设一盏灯每个周期闪一次。图中画的是驱动它的电信号。峰高翻倍，持续时间缩成四分之一，平方积分就不变。<span class="scene-result" role="status">高 2，宽 1/4。平均绝对值为 0.5。</span></figcaption>
+        </figure>
         <p>设一根方尖峰占全周期的 \(1/100\)，峰高为 10，别处为零。它的 \(L^1\) 范数为 0.1，\(L^2\) 范数为 1。再把峰高放大 10 倍，宽度缩到原来的 \(1/100\)，前者降到了 0.01，后者仍然是 1。</p>
         <p>在长度有限的圆周上，平方可积的函数一定可积。把 \(|f|\) 与常数 1 代入柯西–施瓦茨不等式即可证明。反过来试一试，在 \((0,1]\) 上取 \(f(x)=x^{-1/2}\)，其余位置补零，再作周期延拓。</p>
         <div class="math-block">
@@ -1640,6 +1750,22 @@ for sigma in (0.9, 1.8):
         </details>
         <h3 id="spherical">球谐函数怎样表示南北温差？</h3>
         <p>铁环上的温度用正弦和余弦展开。要分析地球表面的温度，就要考虑空间里的旋转。先把一本书绕固定的水平轴转四分之一圈，再绕固定的竖轴转四分之一圈。把书放回原位，颠倒顺序再做一次，书的朝向就变了。也就是说，旋转群 \(\mathrm{SO}(3)\) 中的运算不满足交换律。</p>
+        <figure class="figure-spread scene" id="scene-book" aria-labelledby="scene-book-title">
+          <div class="study-main">
+            <div class="scene-pair">
+              <div><svg class="scene-svg" viewBox="0 0 300 200" role="img" aria-label="同一本书先绕水平轴旋转，再绕竖直轴旋转。"></svg><span>先绕横轴，再绕竖轴</span></div>
+              <div><svg class="scene-svg" viewBox="0 0 300 200" role="img" aria-label="同一本书交换两次旋转的顺序。"></svg><span>先绕竖轴，再绕横轴</span></div>
+            </div>
+            <div class="scene-tools">
+              <label class="scene-slider"><span>旋转进度</span><input type="range" min="0" max="180" step="1" value="180" aria-label="旋转进度"><span class="scene-value">第 2 步 · 90°</span></label>
+              <button type="button" class="scene-play" data-start="转两次"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L14 8 3 15Z"/></svg><span>转两次</span></button>
+            </div>
+          </div>
+          <figcaption class="figure-note">
+            <strong id="scene-book-title">同一本书，调换转动顺序会怎样？</strong>
+            两本书从完全相同的位置开始，每步转 90°。两根轴固定在房间里，不跟着书一起转。<span class="plate-paragraph">认准绿色封面和褐色书脊。两次转动都做完，封面会朝向哪里？</span><span class="scene-result">两次都转完了，封面朝向不同。</span>
+          </figcaption>
+        </figure>
         <p>复数相乘可以交换顺序，所以只用复数因子无法区分这两种旋转。矩阵相乘却能保留顺序。1927 年的彼得–外尔定理表明，在紧群上，可以用不可约酉表示的矩阵元展开平方可积函数。一个频率可以对应一整个矩阵。</p>
         <p>球面上的点只记录方向。把一个固定方向旋到同一个终点，有许多种转法，所以球面可以写成 \(\mathrm{SO}(3)/\mathrm{SO}(2)\)。在球面上，相应的展开用球谐函数 \(Y_\ell^m\)。\(\ell=0\) 给全球平均，\(\ell=1\) 的三个基函数可取成与 \(x,y,z\) 成比例的函数。例如温度 \(15+3z\) 只含平均和南北差异两部分。</p>
         <p>把地球转过一个角度，原来的南北温差可能变成东西温差。单独一个 \(z\) 不够用了，可是无论怎样旋转，新的温差总能写成 \(ax+by+cz\)，不会变出更细的斑纹。这三个函数合在一起，起的作用就像圆周上单独一条复指数波。用一组在变换下保持封闭的函数代替一条波，是走向<a href="#langlands">自守表示</a>的重要一步。</p>
@@ -1685,6 +1811,12 @@ for sigma in (0.9, 1.8):
         <p>第一章把余弦分成了正、负频率两项。希尔伯特变换让正频率顺时针转四分之一圈，负频率逆时针转四分之一圈。两项相加，原来的余弦就变成了正弦。</p>
         <p>用公式表示，角频率为 \(\omega\) 的分量乘上了 \(-i\,\operatorname{sgn}(\omega)\)。这种按频率分别相乘的因子叫作<strong>傅里叶乘子</strong>。这里的乘子除了在零点，模长都等于 1，所以由普朗歇尔等式，变换前后在实线上的 \(L^2\) 范数相同。</p>
         <h3 id="bounds">能量完全不变，峰值会怎样？</h3>
+        <figure class="margin-figure scene" id="scene-edge" aria-labelledby="scene-edge-title">
+          <strong class="scene-title" id="scene-edge-title">矩形脉冲的边缘有多高？</strong>
+          <svg class="scene-svg" viewBox="0 0 300 180" role="img" aria-label="单位矩形在右端跳到零。希尔伯特变换在右端外侧出现一条陡峭的对数曲线。"></svg>
+          <div class="scene-options" role="group" aria-label="与脉冲右端的距离"><button type="button" aria-pressed="true">0.1</button><button type="button" aria-pressed="false">0.01</button><button type="button" aria-pressed="false">0.001</button></div>
+          <figcaption>在右端外侧，横坐标取 1 加上所选距离。每次向边缘靠近十倍，绿线上的读数就会再抬高一些。褐虚线标出输入的高度 1。<span class="scene-result" role="status">离开边缘 0.1，输出约为 0.763。</span></figcaption>
+        </figure>
         <p>给希尔伯特变换输入一个矩形脉冲，在 \(0&lt;x&lt;1\) 取 1，别处取 0。只看脉冲右侧的 \(x&gt;1\)，积分里没有奇点，可以直接算。</p>
         <div class="math-block">$$\begin{aligned}
         Hf(x)&amp;=\frac1\pi\int_0^1\frac{dy}{x-y}\\
@@ -1718,6 +1850,12 @@ for sigma in (0.9, 1.8):
           </div>
         </details>
         <h3 id="envelope" class="case-heading" data-short="用希尔伯特变换提取包络"><span>实践 06</span>从 80 Hz 的振动中提取 3 Hz 的包络</h3>
+        <figure class="margin-figure scene" id="scene-envelope" aria-labelledby="scene-envelope-title">
+          <strong class="scene-title" id="scene-envelope-title">传感器里有两种节奏</strong>
+          <svg class="scene-svg" viewBox="0 0 300 159" role="img" aria-label="一秒内密集的八十次快振动外面，有三次慢起伏，包络的最小值为 0.6、最大值为 1.4。"></svg>
+          <div class="scene-options" role="group" aria-label="显示波形"><button type="button" aria-pressed="true">一起看</button><button type="button" aria-pressed="false">只看包络</button></div>
+          <figcaption>在这一秒里，细线来回振动 80 次。包住它的绿色曲线只起伏 3 次。下面的代码算的就是这条轮廓。</figcaption>
+        </figure>
         <p>回到开头的传感器。用 \(x(t)=A(t)\cos(2\pi\cdot80t)\) 模拟它的读数，其中振幅 \(A(t)=1+0.4\cos(2\pi\cdot3t)\)。要提取的就是这条在 0.6 和 1.4 之间起伏的<strong>包络</strong>。</p>
         <p>把乘积展开，会得到 77、80、83 Hz 三条正频率谱线以及对应的负频率。令 \(z=x+iHx\)，负频率抵消，正频率加倍，于是 \(z=A(t)e^{2\pi i\,80t}\)。它的模就等于想找的包络 \(A(t)\)。</p>
         <details class="derivation-detail code-example" data-file="06_envelope.py">
@@ -1760,6 +1898,12 @@ print("与已知包络一致", np.allclose(env, a))</code></pre>
         <p>在<a href="#imaging-plate">图版 VI</a>选“双螺旋狭缝”。右图显示对数幅度。左图之所以能重建，是因为程序还保留了模拟物体的相位数据。真实衍射实验需要从其他测量或结构约束中补充这些信息。</p>
 
         <h3 id="trace-formula"><span class="folio-year">1956 · 谱几何</span>塞尔伯格迹公式怎样联系频率与长度</h3>
+        <figure class="margin-figure scene" id="scene-lap" aria-labelledby="scene-lap-title">
+          <strong class="scene-title" id="scene-lap-title">绕一圈，又回到同一点</strong>
+          <svg class="scene-svg" viewBox="0 0 300 178" role="img" aria-label="圆环在标记点剪开并铺成直线，绕圈次数变成了相隔一个周长的起点副本。"></svg>
+          <div class="scene-options" role="group" aria-label="热核所计的路径"><button type="button" aria-pressed="false">逆向一圈</button><button type="button" aria-pressed="false">原地</button><button type="button" aria-pressed="true">正向一圈</button></div>
+          <figcaption>在绿点剪开铁环，沿直线铺出多个副本。每走过一个周长 L，就遇到同一个起点。图中弧线表示绕行方向。</figcaption>
+        </figure>
         <p>只知道一只铁环的固有频率，能推断出它有多长吗？先看一个可以算清楚的例子。取周长为 \(L\) 的圆环，令扩散系数为 1。在某一点放一个单位热脉冲，经过 \(t\) 秒，记录热核在出发点的值。对所有可能的出发点积分，得到<strong>热算子的迹</strong>。</p>
         <p>可以用两种方法算这个迹。按频率分解，每个振型贡献一项衰减因子。按路径计算，热可以顺时针或逆时针绕环任意多圈。把环沿直线展开，绕 \(m\) 圈就对应位移 \(mL\)。代入第三章的泊松求和公式，得到</p>
         <div class="math-block">
@@ -1850,6 +1994,22 @@ for k, y in enumerate(X):
         </div>
         <p>不同频率产生了同一串样本，称为<strong>混叠</strong>。例如每秒采样 1024 次，904&nbsp;Hz 和 −120&nbsp;Hz 相差正好 1024&nbsp;Hz。再利用余弦的偶对称性，就知道 904&nbsp;Hz 和 120&nbsp;Hz 两个零初相位的余弦信号会留下完全相同的样本。</p>
         <p>奈奎斯特–香农采样定理说明，在理想均匀采样下，如果信号频谱限制在 \(|\nu|\le B\)，取 \(f_s&gt;2B\) 就足以分开相邻频谱副本。\(2B\) 称为奈奎斯特率，而给定采样率对应的奈奎斯特频率为 \(f_s/2\)。实际采样前还要低通滤波，并给滤波器的过渡带留出余量。</p>
+        <figure class="figure-spread scene" id="scene-wheel" aria-labelledby="scene-wheel-title">
+          <div class="study-main">
+            <div class="scene-pair">
+              <div><svg class="scene-svg" viewBox="0 0 300 191" role="img" aria-label="真实车轮的单个标记每秒顺时针转七圈。"></svg><span>实际转动 · 每秒 7 圈</span></div>
+              <div><svg class="scene-svg" viewBox="0 0 300 191" role="img" aria-label="相机每秒拍八帧，逐帧看到的标记每次向逆时针方向退八分之一圈。"></svg><span>录像 · 每秒 8 帧</span></div>
+            </div>
+            <div class="scene-tools">
+              <label class="scene-slider"><span>录像时刻</span><input type="range" min="0" max="8" step="1" value="1" aria-label="录像时刻"><span class="scene-value">1/8 秒</span></label>
+              <button type="button" class="scene-play" data-start="慢放一秒"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L14 8 3 15Z"/></svg><span>慢放一秒</span></button>
+            </div>
+          </div>
+          <figcaption class="figure-note">
+            <strong id="scene-wheel-title">为什么视频里的车轮会倒转？</strong>
+            只盯着轮缘上的褐色标记。从一帧到下一帧，真轮顺时针走了 7/8 圈，落点恰好和逆时针退 1/8 圈相同。<span class="scene-result">第 1 帧间隔，两边的标记落在同一处。</span><span class="plate-paragraph">绿箭头按真轮轨迹画，褐箭头按两帧间的最短路线画。右图只在快门打开时更新。每个取样时刻两边完全一致。取样之间的转向，单靠录像分不出来。</span><span class="scene-return"><a href="https://15462.courses.cs.cmu.edu/fall2016content/lectures/03_sampling/03_sampling_slides.pdf#page=59">车轮效应 · 卡内基梅隆大学讲义</a></span>
+          </figcaption>
+        </figure>
         <details class="derivation-detail">
           <summary>为什么临界点要格外小心？理想情况下怎样重建？</summary>
           <div class="derivation-detail-body">
@@ -1927,6 +2087,12 @@ peak(124, 256)</code></pre>
         <h3 id="carleson"><span class="folio-year">1966 · 卢津猜想</span>卡尔森如何控制所有阶数的部分和</h3>
         <p>1966 年，伦纳特·卡尔森证明了<a href="#luzin">卢津猜想</a>。圆周上的函数只要平方可积，傅里叶部分和就几乎处处收敛到原函数。1968 年，亨特把结论推广到 \(1&lt;p&lt;\infty\) 的 \(L^p\) 函数。柯尔莫哥洛夫的反例说明，这个范围不能包含 \(p=1\)。</p>
         <p>第四章的<a href="#lp">区间例子</a>中，每个函数的误差都只集中在一小段上，但每个点都反复落入这些小段。要排除这种可能，得在同一个点上同时检查所有阶数。用现代记号，先取各阶部分和绝对值的上确界，得到<strong>极大部分和</strong> \(S^*f(x)=\sup_{N\ge0}|S_Nf(x)|\)。</p>
+        <figure class="margin-figure scene" id="scene-maximum" aria-labelledby="scene-maximum-title">
+          <strong class="scene-title" id="scene-maximum-title">把每一帧最亮的地方留下</strong>
+          <svg class="scene-svg" viewBox="0 0 300 163" role="img" aria-label="一个光斑先后照亮三扇不同的窗，逐点取最大值后，三扇窗同时亮起。"></svg>
+          <div class="scene-options" role="group" aria-label="观察光斑"><button type="button" aria-pressed="false">第 1 帧</button><button type="button" aria-pressed="false">第 2 帧</button><button type="button" aria-pressed="false">第 3 帧</button><button type="button" aria-pressed="true">取最大</button></div>
+          <figcaption>同一个光斑先后扫过三扇窗。任取一帧，只有一扇亮。逐个位置挑出最亮的一刻，三扇窗就都亮了。这里演示的是取最大值的操作。</figcaption>
+        </figure>
         <p>为什么需要再证明一个定理？按<a href="#parseval">帕塞瓦尔等式</a>，截去高频只会减少能量，所以每个固定的 \(N\) 都有 \(\|S_Nf\|_2\le\|f\|_2\)。可是 \(S^*\) 允许每个位置自己挑最坏的 \(N\)。好比把同一场景连拍多张，在每个像素上分别挑出历次最亮的值，合成图的总亮度就可能超过任何一张原照。卡尔森的成果说明，即便逐点这样挑，傅里叶部分和仍有统一的 \(L^2\) 估计。</p>
         <details class="derivation-detail">
           <summary>证明的最后一步　有了极大估计，怎样推出几乎处处收敛？</summary>
@@ -2299,6 +2465,21 @@ for start in range(0, len(x)-L+1, H):
           \end{aligned}$$
         </div>
         <p>为什么要除以 \(\sqrt a\)？在平方积分里换元 \(t=b+au\)，时间长度扩大了 \(a\) 倍，振幅平方中的 \(1/a\) 正好将它抵消。这样，伸缩前后的小波能量相同。大尺度适合看缓慢起伏，小尺度适合定位短暂的冲击。<label for="sn-12" class="margin-toggle sidenote-number" title="边注 12"></label><input type="checkbox" id="sn-12" class="margin-toggle" aria-label="显示边注 12"><span class="sidenote">Haar 小波早于 20 世纪 80 年代的小波热潮。它的形状最简单，只有一段正、一段负，适合用纸笔追踪每个系数究竟测到了哪里。</span></p>
+        <figure class="figure-spread scene" id="scene-strata" aria-labelledby="scene-strata-title">
+          <div class="study-main">
+            <div class="scene-pair">
+              <div><svg class="scene-svg" viewBox="0 0 300 205" role="img" aria-label="理想水平地层剖面，地面震源正下方有两个反射界面。"></svg><span>地下剖面 · 深度向下</span></div>
+              <div><svg class="scene-svg" viewBox="0 0 300 205" role="img" aria-label="合成地震道，时间向下。上下两个反射波包分别对应两个界面。"></svg><span>合成记录 · 时间向下</span></div>
+            </div>
+            <div class="scene-tools">
+              <label class="scene-slider"><span>下一层深度</span><input type="range" min="400" max="800" step="25" value="600" aria-label="下一层深度"><span class="scene-value">600 米</span></label>
+            </div>
+          </div>
+          <figcaption class="figure-note">
+            <strong id="scene-strata-title">从回波的时刻估计岩层深度</strong>
+            假定波竖直往返，波速恒为每秒 2 000 米。第一层界面深 200 米，回波在 0.2 秒出现。移动下一层，看看记录中哪一簇波跟着移动。<span class="scene-result" role="status">下一层深 600 米，往返时间为 0.60 秒。</span><span class="plate-paragraph">为了分辨两次反射，这里给它们画了不同宽度的波包。中心标记到达时刻，宽窄表示时间尺度。这是合成示例。</span>
+          </figcaption>
+        </figure>
         <h3 id="haar" class="case-heading" data-short="用 Haar 小波去掉微小起伏"><span>实践 11</span>用 Haar 小波保留突变、去掉小幅波动</h3>
         <p>某个传感器依次给出 <code>5, 7, 6, 6, 5, 13, 14, 12</code>。假设小幅起伏可以舍弃，但从 5 跳到 13 的突变有意义。把相邻两个数 \(u,v\) 变成一个近似系数 \(a\) 和一个细节系数 \(d\)。</p>
         <div class="math-block">
@@ -2364,6 +2545,11 @@ assert np.allclose(np.sum((x-y)**2), np.sum((d-kept)**2))</code></pre>
         <p class="chapter-sources">资料与延伸　<a href="https://abelprize.no/sites/default/files/2021-04/citation_en_2017_Yves_Meyer.pdf">2017 年阿贝尔奖对小波理论发展的介绍</a> · <a href="https://www.math.ucla.edu/~tao/247a.1.06f/notes4.pdf#page=24">陶哲轩讲义中的平方函数估计，推论 5.4</a></p>
 
         <h3 id="bearing-case"><span class="folio-year">工业实践 · 旋转机械</span>用小波和包络谱识别轴承外圈的周期冲击</h3>
+        <figure class="margin-figure scene" id="scene-machine" aria-labelledby="scene-machine-title">
+          <strong class="scene-title" id="scene-machine-title">从哪儿拾取这段振动？</strong>
+          <img src="art/motor.webp" width="900" height="600" alt="电机驱动水平转轴，轴承座顶部装有带线缆的振动传感器。" loading="lazy" decoding="async">
+          <figcaption>顺着转轴向右找，轴承座上连着细线的就是传感器。它记录外壳的振动。要找滚珠经过凹坑的节奏，还得从波形里提取包络。<span class="scene-source">装置为示意图。下方曲线来自试验台实测。</span></figcaption>
+        </figure>
         <p>这台电机每秒转约 30 圈，外圈缺陷却会使轴承每秒受到约 107 次冲击。原因是轴转一圈，有好几颗滚珠先后经过同一处凹坑。每次碰撞都会引起一次短促的高频振动。</p>
         <p>这道问题需要三种运算。<a href="#wavelets">小波分解</a>先找出短促冲击激发的高频振动。<a href="#envelope">希尔伯特变换</a>帮我们画出振幅随时间变化的包络。最后对包络做<a href="#fft">快速傅里叶变换</a>，读出冲击每秒重复多少次。滚珠碰撞后轴承振得多快，和滚珠多久碰到一次凹坑，是两个不同的频率。</p>
         <p>下图使用凯斯西储大学（CWRU）试验台的驱动端实测数据。先选“外圈缺陷”，记下“原始信号”中最高峰的频率。再选“合并 D₁、D₂”，观察 107&nbsp;Hz 附近和它的两倍、三倍频率处有没有峰。最后换成正常轴承，比较相同位置的幅值。</p>
@@ -2475,6 +2661,12 @@ print(f[idx].round(2))</code></pre>
         <p>第三章把时间样本变成了频率系数。Wi-Fi 等系统采用的正交频分复用（OFDM）在发送时倒过来做。先把数据编码成一组复数，每个复数分给一个不同频率的载波，再用逆离散傅里叶变换把它们合成一段波形。接收端要从这段混合的波形里分别取回每个复数。</p>
         <p>设一段有效信号持续 \(T\) 秒，把相邻子载波的频率间隔选为 \(1/T\) Hz。任取两条不同的子载波，把其中一条乘以另一条的复共轭，得到的波在 \(T\) 秒内恰好转过非零整数圈，平均值为零。这就是第二章求傅里叶系数用过的正交性。只要同步准确，接收端就能用 FFT 将各路分开。</p>
         <h3 id="ofdm" class="case-heading" data-short="用循环前缀消除一次回声的影响"><span>实践 12</span>用循环前缀消除回声造成的符号间干扰</h3>
+        <figure class="margin-figure scene" id="scene-prefix" aria-labelledby="scene-prefix-title">
+          <strong class="scene-title" id="scene-prefix-title">第一拍混进了谁的回声？</strong>
+          <svg class="scene-svg" viewBox="0 0 300 163" role="img" aria-label="比较一段四个样本的信号和延迟一拍的回声。插入前缀后，第一拍对齐的回声改为本段末样本。"></svg>
+          <div class="scene-options" role="group" aria-label="是否复制本段最后一拍"><button type="button" aria-pressed="true">不加前缀</button><button type="button" aria-pressed="false">复制 D 到开头</button></div>
+          <figcaption>把本段四个样本记作 A 到 D。虚线框是接收端保留的四拍。看 A 正下方那一格，回声来自哪一段？<span class="scene-result" role="status">没有前缀，第一拍会混入上一段。</span></figcaption>
+        </figure>
         <p>假设信道传来原信号和一个延迟一拍、振幅减半的回声，即 \(r[n]=s[n]+0.5s[n-1]\)。接收新的一段信号时，第一项里混入的 \(s[-1]\) 属于上一段，无法单靠本段数据计算。</p>
         <p>发送端先把这一段的最后一个样本复制到开头，称为<strong>循环前缀</strong>。接收端去掉前缀后，第一个有效样本的回声就来自本段末尾，整段信号都能用同一个循环卷积描述。</p>
         <div class="math-block">
@@ -2516,6 +2708,22 @@ assert np.allclose(recover(1), X)</code></pre>
 
         <h3 id="sogge"><span class="folio-year">1991 · 偏微分方程</span>波的瞬时聚焦怎样影响一段时间内的估计？</h3>
         <p>几束波从不同方向到达同一点时，波峰可能恰好重合。只测这一瞬间，会得到很大的振幅。要是它们很快分开，那么计算一整段时间的平均时，这次聚焦的影响就会小得多。能把这种差别精确地估计出来吗？</p>
+        <figure class="figure-spread scene" id="scene-focus" aria-labelledby="scene-focus-title">
+          <div class="study-main">
+            <div class="scene-pair">
+              <div><canvas width="300" height="200" role="img" aria-label="四个方向的平面脉冲在中心相遇又分开，亮色表示振幅高。"></canvas><span>同一时刻的平面波场</span></div>
+              <div><svg class="scene-svg" viewBox="0 0 300 200" role="img" aria-label="固定在中心的探头读数随时间先上升到四倍，再落下。"></svg><span>中心探头 · 振幅随时间变化</span></div>
+            </div>
+            <div class="scene-tools">
+              <label class="scene-slider"><span>相对时刻</span><input type="range" min="-100" max="100" step="1" value="0" aria-label="相对时刻"><span class="scene-value">0.00</span></label>
+              <button type="button" class="scene-play" data-start="看波峰交会"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L14 8 3 15Z"/></svg><span>看波峰交会</span></button>
+            </div>
+          </div>
+          <figcaption class="figure-note">
+            <strong id="scene-focus-title">波峰相遇的一瞬间</strong>
+            四列平面波从上下左右传来，在中心交会。单列波峰高 1，四列恰好相遇时，中心读数达到 4。<span class="scene-result">相遇时刻，中心振幅为 4.00。</span><span class="plate-paragraph">拖过峰顶，看看中心读数能维持多久。这里画的是平面上的四个高斯脉冲，用来观察叠加。<a href="#wave-2026">局部光滑估计</a>还要处理一整类初值。</span>
+          </figcaption>
+        </figure>
         <p>1991 年，索格提出了<strong>局部光滑猜想</strong>。先看欧氏空间中传播速度为 1 的半波。把初值 \(f\) 做傅里叶变换，每个频率 \(\xi\) 的系数都以角速度 \(|\xi|\) 旋转。</p>
         <div class="math-block">$$\widehat u(\xi,t)=e^{it|\xi|}\widehat f(\xi).$$</div>
         <p><a href="#heat-kernel">热方程</a>靠衰减高频让温度分布变得平滑。这里 \(e^{it|\xi|}\) 的模长始终是 1，没有哪一阶会衰减。变化的是各个频率之间的相位差，它决定了波峰什么时候叠加、什么时候分散。</p>
@@ -2563,6 +2771,12 @@ assert np.allclose(recover(1), X)</code></pre>
         <p>数论有两个看似相近的计数问题。椭圆曲线给出的一个整数，能等于某个模形式的<strong>傅里叶系数</strong>。给定方程有多少组整数解，又能等于一整串波的<strong>高次平均</strong>。前者要辨认哪一个函数与曲线对应，后者要估计许多波叠加后有多大。</p>
         <h3 id="modularity"><span class="folio-year">2001 · 有理数域</span>从椭圆曲线的点数算出傅里叶系数</h3>
         <p>2001 年，布勒伊、康拉德、戴蒙德和泰勒发表论文，去掉了怀尔斯定理中的<a href="#wiles">半稳定条件</a>。至此，有理数域上的每一条椭圆曲线都有了对应的模形式。怎样检验这种对应？可以在同一个素数处，分别做一次计数和一次乘法。</p>
+        <figure class="margin-figure scene" id="scene-points" aria-labelledby="scene-points-title">
+          <strong class="scene-title" id="scene-points-title">七个点分别在哪里？</strong>
+          <svg class="scene-svg" viewBox="0 0 300 213" role="img" aria-label="五乘五的余数格里，模 5 的方程恰有七个解，另计一个无穷远点。"></svg>
+          <label class="scene-slider"><span>查看一列</span><input type="range" min="0" max="4" step="1" value="2" aria-label="查看一列"><span class="scene-value">x = 2</span></label>
+          <figcaption>横轴和纵轴都是除以 5 后的余数。按列数绿点，最后再补上图外的无穷远点。<span class="scene-result" role="status">x = 2 时，1 和 4 的平方都余 1。</span></figcaption>
+        </figure>
         <p>取椭圆曲线 \(E:y^2=x^3-x\)，所有数都按模 5 计算。当 \(x=0,1,2,3,4\) 时，右边依次是 \(0,0,1,4,0\)。余数 0 只有一个平方根，1 和 4 各有两个。这样得到 \(1+1+2+2+1=7\) 个点，再加上无穷远点，共有 8 个点。因此 \(a_5=5+1-8=-2\)。</p>
         <p>再把这条曲线对应的模形式写成无穷乘积，计算 \(q^5\) 的系数。乘积外面已经有一个 \(q\)，里面只需要凑出 \(q^4\)。唯一有贡献的是 \((1-q^4)^2\) 中的 \(-2q^4\)。</p>
         <div class="math-block">
@@ -2590,6 +2804,21 @@ assert np.allclose(recover(1), X)</code></pre>
         <p>两条信号都只有一个非零值，已经十分稀疏，选错采样位置仍然无法还原。从 2004 年起，坎代斯、龙贝格和陶哲轩研究随机抽取傅里叶系数时的精确恢复。他们证明，在一定的随机采样模型下，取得足够多的样本后，从符合测量的信号中选出 \(\ell^1\) 范数最小的一个，就能以高概率找回给定的稀疏信号。</p>
         <p>2007 年，Lustig、Donoho 和 Pauly 把这个思路用于快速 MRI。缩短采集时间需要少测一些频率。采样位置选得合适，误差就不会像隔行采样那样形成整齐的重影。图像本身可能处处都有信号，换到<a href="#haar">小波坐标</a>后，却往往只剩少数较大的系数。重建时就可以一边压小其余系数，一边检查预测频谱是否符合实测数据。</p>
         <p>这里用到了两种分解。傅里叶系数告诉我们仪器实际测了什么，小波系数告诉我们哪些图像只需少量细节就能描述。即便两幅图都符合采样值，也可能只有一幅在小波坐标下足够稀疏。前面的单脉冲又提醒我们，稀疏性和采样方式必须一起考虑。</p>
+        <figure class="figure-spread scene" id="scene-haar" aria-labelledby="scene-haar-title">
+          <div class="study-main">
+            <div class="scene-pair">
+              <div><canvas width="192" height="128" role="img" aria-label="按所选方块大小取平均，得到低分辨率灯塔。"></canvas><span>这一层的平均亮度</span></div>
+              <div><canvas width="192" height="128" role="img" aria-label="每层的子块均值与父块均值之差。中性色为零，深浅区分正负。"></canvas><span>从上一级到这一级的细节</span></div>
+            </div>
+            <div class="scene-tools">
+              <div class="scene-options" role="group" aria-label="小方块的边长，单位是像素"><button type="button" aria-pressed="false">8 像素</button><button type="button" aria-pressed="true">4 像素</button><button type="button" aria-pressed="false">2 像素</button><button type="button" aria-pressed="false">1 像素</button></div>
+            </div>
+          </div>
+          <figcaption class="figure-note">
+            <strong id="scene-haar-title">灯塔的轮廓和栏杆，分别在哪一层？</strong>
+            还是<a href="#scene-blur">第二章的灯塔</a>。把每一块分成四个小方块。左图给每个小方块填上自己的平均亮度。右图只画它比原来大方块亮了多少或暗了多少。<span class="scene-result" role="status">把 8 × 8 的块细分成 4 × 4。</span><span class="plate-paragraph">右图中灰处变化很小，亮暗处变化大。这是把三个方向的 Haar 细节合回图像后的结果，统一放大对比度。切到最细一层，再看天空和栏杆。</span>
+          </figcaption>
+        </figure>
         <details class="derivation-detail algorithm">
           <summary>伪代码　用软阈值重建欠采样图像</summary>
           <div class="derivation-detail-body">
@@ -2631,6 +2860,12 @@ assert np.allclose(recover(1), X)</code></pre>
         <p class="chapter-sources">原文与解读　<a href="https://arxiv.org/abs/hep-th/0604151">Kapustin 与 Witten 的电磁对偶论文</a> · <a href="https://arxiv.org/abs/0801.0446">吴宝珠 2008 年的预印本</a> · <a href="https://www.numdam.org/articles/10.1007/s10240-010-0026-7/">2010 年刊本</a> · <a href="https://math.uchicago.edu/~ngo/survey.pdf#page=1">吴宝珠的基本引理综述</a></p>
         <h3 id="decoupling"><span class="folio-year">2014–2016 · 解耦与加性数论</span>把整数解的个数写成一次积分</h3>
         <p>挑两个数 \(x_1,x_2\)，再挑两个数 \(y_1,y_2\)，都从 \(\{1,2,3\}\) 里取，允许重复。要求两边的和相等，平方和也相等。有多少组有序解？</p>
+        <figure class="margin-figure scene" id="scene-sums" aria-labelledby="scene-sums-title">
+          <strong class="scene-title" id="scene-sums-title">相同的和，落在哪个格子？</strong>
+          <svg class="scene-svg" viewBox="0 0 300 192" role="img" aria-label="三乘三张表代表左边数对。与当前格的和、平方和均相同的格子被标出。"></svg>
+          <div class="scene-options" role="group" aria-label="选择等式左边的一对数"><button type="button" aria-pressed="true">(1, 3)</button><button type="button" aria-pressed="false">(2, 2)</button><button type="button" aria-pressed="false">(2, 3)</button></div>
+          <figcaption>每格代表一组有序数对，格内写出和与平方和。换一个左边数对，能与它配成等式的右边数对就会亮起。<span class="scene-result" role="status">选 (1, 3)，右边能填 (1, 3) 或 (3, 1)。</span></figcaption>
+        </figure>
         <p>两个数的和与平方和决定了它们的乘积，所以两组数只能相差排列。左边两个数相同有 3 种，右边只有一种排法。左边不同有 6 种，右边各有两种排法，共 \(3+6\times2=15\) 组。把这两个等式分别交给两个积分检查，也能数出同样的 15 组解。</p>
         <div class="math-block">
           $$\begin{aligned}
@@ -2686,6 +2921,12 @@ Z[0] ← 实部(Z[0])
         <h3 id="positions"><span class="folio-year">2021 · 自然语言处理</span>旋转位置编码怎样表示两个词的距离？</h3>
         <p>句子里两个词一起向后移十个位置，它们之间的距离没有变。能不能让注意力计算直接反映这种相对位置？2021 年提出的旋转位置编码（RoPE）用到了第一章的角度加法。它把查询向量和键向量的坐标两两分组，给每一组分配一个角频率，再按各自的位置旋转。</p>
         <h3 id="rope" class="case-heading" data-short="检验 RoPE 的相对位置"><span>实践 13</span>把两个词一起后移，内积变不变？</h3>
+        <figure class="margin-figure scene" id="scene-rope" aria-labelledby="scene-rope-title">
+          <strong class="scene-title" id="scene-rope-title">把两个词一起往后挪</strong>
+          <svg class="scene-svg" viewBox="0 0 300 195" role="img" aria-label="一绿一褐两根单位向量，每步旋转三十度。一起挪动时夹角不变。"></svg>
+          <div class="scene-options" role="group" aria-label="选择两个词的位置"><button type="button" aria-pressed="true">2 和 4</button><button type="button" aria-pressed="false">102 和 104</button><button type="button" aria-pressed="false">2 和 3</button></div>
+          <figcaption>绿色是查询，褐色是键。先换到 102、104，再把间距缩成一步。两根箭头一起转，夹角不变。只转一根，夹角就变了。<span class="scene-result" role="status">相距 2 步，夹角 60°，内积 0.500。</span></figcaption>
+        </figure>
         <p>暂时只看一对坐标。查询向量 \(q\) 位于位置 \(m\)，键向量 \(k\) 位于位置 \(n\)。每前进一步就转 \(\theta\)，用 \(R_\phi\) 表示旋转 \(\phi\) 的矩阵。</p>
         <div class="derivation-block">
           <div class="derivation-title">计算 · 两次旋转合成一个角度差</div>
@@ -2856,6 +3097,11 @@ for m, n in [(2, 4), (102, 104), (2, 3)]:
 
         <h3 id="hrt-2026"><span class="folio-year">8 月 · 时频分析</span>十二个时频移位推翻了 HRT 猜想</h3>
         <p>第六章证明过，若只改变频率，有限个不同的波包不可能完全抵消。允许时间和频率一起改变，<a href="#hrt">HRT 猜想</a>预言的线性无关性就不再成立。</p>
+        <figure class="margin-figure scene" id="scene-shift" aria-labelledby="scene-shift-title">
+          <strong class="scene-title" id="scene-shift-title">推迟一声短响，或把它调高</strong>
+          <svg class="scene-svg" viewBox="0 0 300 191" role="img" aria-label="三个局部波形分别为原信号、时间平移后的信号和频率平移后的信号。"></svg>
+          <figcaption>推迟，波包的中心向右挪。调高，包络不动，里面的波更密。这里只画复波包的实部，帮助辨认两种操作。论文反例还要特意构造窗函数。</figcaption>
+        </figure>
         <p>8 月，Faulhuber、Petersen、van Velthoven 和 Voigtlaender 给出了一个非零窗函数 \(g\)。选取十二个不同的时频位置，便能找到一组不全为零的系数，使十二个波包的加权和恒为零。即使要求 \(g\) 无穷次可微，而且它和各阶导数都快速衰减，反例依然成立。</p>
         <p>具体会丢失什么？假如有一组系数能让波包相加为零，我们就能把它加到另一套合成系数上，得到完全相同的信号。失去的是用这组波包合成信号时系数的唯一性。<a href="#stft">短时傅里叶变换</a>走的是相反方向，给定信号和窗函数，逐个计算内积，得到的每一个读数仍然确定。</p>
         <p><strong>反例是怎样找到的？</strong> 论文第 1.2 节记载，研究者在搜索受阻时提出增加点数，并要求把存在性论证改成一组固定的时频位置。ChatGPT 在与作者的对话中提出了反例和证明策略。作者随后修正了一处证明错误，补齐计算，并把原来只保证三阶连续可微的窗函数改进到施瓦茨类。</p>
@@ -2970,6 +3216,12 @@ for m, n in [(2, 4), (102, 104), (2, 3)]:
             <p>这里 \(W^{s,p}\) 衡量初值的 \(s\) 阶光滑性。取 \(d=p=3\)，括号里的差等于零。每个 \(\varepsilon&gt;0\) 都能用，却不能直接令 \(\varepsilon=0\)，因为估计常数也依赖它。在 \(p=2\) 处，普朗歇尔定理单独给出零损失。</p>
           </div>
         </details>
+        <figure class="margin-figure scene" id="scene-tubes" aria-labelledby="scene-tubes-title">
+          <strong class="scene-title" id="scene-tubes-title">把细管移到最亮的地方</strong>
+          <canvas width="300" height="178" role="img" aria-label="平面内几条亮带交会。一根定向细管平移到亮度平均值最大的地方。"></canvas>
+          <label class="scene-slider"><span>细管角度</span><input type="range" min="-45" max="45" step="5" value="30" aria-label="细管角度"><span class="scene-value">30°</span></label>
+          <figcaption>把亮度当成函数值。方向不变，让细管平移，找出管内平均亮度最大的位置。这里只沿垂直于管轴的方向试 81 个位置，演示一次有限搜索。<span class="scene-result" role="status">选定方向后比较管内平均亮度。</span></figcaption>
+        </figure>
         <p><strong>证明思路。</strong> 先按半径把频率分层，只研究其中一层。再逐步改变滤波器，把整层分成越来越小的方向片。每个方向片对应一束波。直接相加各束波的振幅上界，会丢失它们彼此抵消的信息。手稿保留了平方展开中的交叉项，引入四元数蒙日–安培方程构造能量，再比较不同尺度的能量，得到关键的时空估计。</p>
         <p>注意这次推理的方向。起初，人们用挂谷的细管来理解波为何能集中。这份工作先得到时空中的波动估计，再从中推出球面延拓和细管平均的估计，最后用后者限制挂谷集合的维数。几何提出的问题，反过来从波方程中得到了答案。</p>
         <div class="derivation-block">
@@ -2982,6 +3234,12 @@ for m, n in [(2, 4), (102, 104), (2, 3)]:
         <p class="chapter-sources">手稿与验证　<a href="https://github.com/openai/math/blob/main/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/paper.pdf">局部光滑手稿</a> · <a href="https://github.com/openai/math/blob/main/lean/docs/079.md">Lean 命题范围 079</a> · <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/LocalSmoothing.lean">逐条查看形式化陈述</a> · <a href="https://arxiv.org/abs/2611.30274">Xiangyu Wang 的证明导读</a></p>
 
         <h3 id="closing">回到琴弦上消失的 440 Hz</h3>
+        <figure class="margin-figure scene" id="scene-mirror" aria-labelledby="scene-mirror-title">
+          <strong class="scene-title" id="scene-mirror-title">交换左右，哪些泛音会反号？</strong>
+          <svg class="scene-svg" viewBox="0 0 300 181" role="img" aria-label="两条互为镜像的三角形弦线，下方为两个拨弦点的带符号系数。偶数阶方向相反。"></svg>
+          <div class="scene-options" role="group" aria-label="比较谱线"><button type="button" aria-pressed="true">带正负号</button><button type="button" aria-pressed="false">只看振幅</button></div>
+          <figcaption>绿线对应左侧三分之一处，褐线对应右侧三分之一处。第一阶同号，第二阶反号，第三阶都消失。对系数取绝对值，两张振幅谱就完全重合。</figcaption>
+        </figure>
         <p>回到<a href="#tone-study">开篇的 A3 弦</a>，在中点拨一次。第二阶振型在这里有一个节点，因而第二阶的系数是零。把手指移到三分之一处，第二阶重新出现，这次消失的却是第三阶和它的整数倍。弦长和张力都没变，基频仍是 220&nbsp;Hz。</p>
         <p>如果只给你看振幅谱，能反推出手指拨在了哪里吗？在左边三分之一处拨弦，和在右边三分之一处拨弦，所有泛音的振幅都一样。第一章的<a href="#pluck">拨弦公式</a>给出的系数却有区别，奇数阶保持原号，偶数阶全部反号。要分清这两次拨弦，还得知道相位。</p>
         <p>频谱图上少了一根谱线，可能有三种原因。弦上的第二阶从未被激起，四点平均把原有的交替起伏抵消了，成像仪器又可能根本没测某个频率。区分这三件事，要同时看<strong>原来的对象、施加的变换和最后留下的观测</strong>。</p>
@@ -3122,6 +3380,8 @@ for m, n in [(2, 4), (102, 104), (2, 3)]:
   <script defer src="examples/bearing_data.js"></script>
   <script defer src="js/bearing-lab.js"></script>
   <script defer src="js/connections.js"></script>
+  <script defer src="art/beacon-samples.js"></script>
+  <script defer src="js/illustrations.js"></script>
   <script defer src="js/nav-controller.js"></script>
 </body>
 </html>
