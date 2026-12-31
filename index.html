@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>调和分析简史 — The Quiet Folio</title>
-  <meta name="description" content="从琴弦和热流到素数、朗兰兹纲领与挂谷猜想。沿 1747–2026 年的时间线读调和分析，追踪 AI 参与的数学研究，拨弦听泛音，转动挂谷针，复算 13 个 Python 案例和轴承小波实测。">
+  <meta name="description" content="用四个点看懂调和分析怎样联系热传导、随机游走和图像处理。再从琴弦走向素数、朗兰兹纲领与挂谷猜想。沿 1747–2026 年的时间线读调和分析，追踪 AI 参与的数学研究，拨弦听泛音，转动挂谷针，复算 13 个 Python 案例和轴承小波实测。">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' fill='%23F6F1E4' stroke='%23221E17' stroke-width='2'/%3E%3Cpath d='M4 16 C 8 6, 12 6, 16 16 C 20 26, 24 26, 28 16' fill='none' stroke='%238A5A2B' stroke-width='2.4'/%3E%3Cpath d='M4 16 C 10 10, 14 22, 20 16 C 23 13, 26 14, 28 16' fill='none' stroke='%23221E17' stroke-width='1.3' opacity='0.8'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -83,7 +83,7 @@
     <details class="rail-group" name="folio-index" id="chapters" open>
       <summary>章节目录<span class="rail-issue" id="rail-epoch">开篇</span><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5.5 3 5 5-5 5"/></svg></summary>
       <ol>
-        <li><a class="toc-link is-active" href="#prologue"><span class="toc-no">序</span><span>开篇说明</span></a></li>
+        <li><a class="toc-link is-active" href="#prologue"><span class="toc-no">序</span><span>调和分析研究什么</span></a></li>
         <li><a class="toc-link" href="#s1"><span class="toc-no">I</span><span>1747 · 琴弦振动的争论</span></a></li>
         <li><a class="toc-link" href="#s2"><span class="toc-no">II</span><span>1807 · 傅里叶与热传导</span></a></li>
         <li><a class="toc-link" href="#s3"><span class="toc-no">III</span><span>1829 · 收敛与能量守恒</span></a></li>
@@ -186,6 +186,8 @@
       </nav>
     </details>
     <nav class="rail-jumps" aria-label="快速查阅">
+        <a href="#modern">现代调和分析</a>
+          <a href="#connections">学科联系</a>
       <a href="#illustrations">互动图解</a>
       <a href="#langlands">朗兰兹纲领</a>
       <a href="#notation">符号与单位</a>
@@ -200,7 +202,7 @@
         <div class="opening-spread" id="illustrations">
           <header class="essay-head">
             <h1>调和分析简史</h1>
-            <p class="dek">把手指从琴弦的中点移到三分之一处，哪些泛音会消失？从琴弦和热流出发，沿着频率这条线，走到素数、朗兰兹纲领和 AI 参与的猜想研究。</p>
+        <p class="dek">调和分析研究怎样把复杂的变化拆成简单的成分，再用它们解释整体的行为。琴声可以按频率拆，图像可以按尺度拆，传播中的波还可以按方向拆。</p>
             <p class="byline meta">
               <span>1747 — 2026</span><span class="diamond" aria-hidden="true"></span>
               <span class="volume-length">全八章</span><span class="volume-length diamond" aria-hidden="true"></span>
@@ -285,6 +287,34 @@
           </figcaption>
         </figure>
         <p class="opening">选 A3，先按“拨 1/2”，再按“拨 1/3”。两次的基频都是 220&nbsp;Hz，听到的音高相同，音色却不同。看图里标着“2阶”的位置，第一次是空心圆，第二次多出了一根竖线。它代表 440&nbsp;Hz 的泛音。</p>
+        <h2 id="modern">今天的调和分析研究什么？</h2>
+        <p>录下一声拨弦，可以按时间记下声压变化，也可以列出里面有哪些频率，各自的振幅和相位是多少。<strong>傅里叶分析</strong>教我们在这两种记法之间转换。今天的调和分析还要回答两个问题。面对新的对象，怎样找到合适的分解？分开处理各个成分，再合起来时，怎样控制误差和峰值？</p>
+        <figure class="margin-figure" id="mode-pair" aria-labelledby="mode-pair-title">
+          <div class="margin-fig-head"><strong id="mode-pair-title">同一条正弦，两种变化</strong></div>
+          <svg viewBox="0 0 300 183" role="img" aria-label="虚线标初始形状。半个周期后，琴弦上下翻转，温差减半。" id="mode-pair-plot">
+            <defs><path id="mode-profile" d="M10 0C15.83 -3.14 21.67 -6.28 27.5 -9.18C33.33 -12.09 39.17 -14.75 45 -16.97C50.83 -19.19 56.67 -20.97 62.5 -22.17C68.33 -23.38 74.17 -24 80 -24C85.83 -24 91.67 -23.38 97.5 -22.17C103.33 -20.97 109.17 -19.19 115 -16.97C120.83 -14.75 126.67 -12.09 132.5 -9.18C138.33 -6.28 144.17 -3.14 150 0C155.83 3.14 161.67 6.28 167.5 9.18C173.33 12.09 179.17 14.75 185 16.97C190.83 19.19 196.67 20.97 202.5 22.17C208.33 23.38 214.17 24 220 24C225.83 24 231.67 23.38 237.5 22.17C243.33 20.97 249.17 19.19 255 16.97C260.83 14.75 266.67 12.09 272.5 9.18C278.33 6.28 284.17 3.14 290 0" vector-effect="non-scaling-stroke"/></defs>
+            <g fill="none" stroke="var(--hairline)"><path d="M10 57H290M10 149H290M0 92H300"/></g>
+            <text x="10" y="20">弦的位移</text>
+            <text x="290" y="20" text-anchor="end" id="pair-string-factor">× −1.00</text>
+            <text x="10" y="112">环上的温差</text>
+            <text x="290" y="112" text-anchor="end" id="pair-heat-factor">× 0.50</text>
+            <g fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.4">
+              <use href="#mode-profile" y="57"/><use href="#mode-profile" y="149"/>
+            </g>
+            <g fill="none" stroke-width="2.5">
+              <path id="pair-zero" d="M10 57H290" visibility="hidden" stroke="var(--viridian)"/>
+              <use href="#mode-profile" id="pair-string" stroke="var(--viridian)" transform="translate(0 57) scale(1 -1)"/>
+              <use href="#mode-profile" id="pair-heat" stroke="var(--accent)" transform="translate(0 149) scale(1 .5)"/>
+            </g>
+          </svg>
+          <label class="side-slider" for="pair-time">时间
+            <input type="range" min="0" max="100" step="1" value="50" id="pair-time" aria-describedby="pair-note">
+            <output for="pair-time" id="pair-readout">0.50 T</output>
+          </label>
+          <figcaption class="margin-fig-cap" id="pair-note">虚线是初始形状。用弦上这一阶振动的周期 \(T\) 计时，选取使温差在半个周期内减半的扩散系数。图中的倍数带正负号。</figcaption>
+        </figure>
+        <p><strong>为什么选正弦？</strong> 把弦拉成一条正弦曲线再松手，它会变平、上下翻转，再回到原位。让同一条曲线表示铁环上各处与平均温度的差，它只会逐渐变平。两种变化都可以用原曲线乘上一个随时间变化的数来描述。</p>
+        <p>于是我们可以把复杂的初始形状拆成许多正弦，记下每一种的<strong>系数</strong>。以后只需把每个系数乘上相应的时间因子，再把各项相加。换到球面上，对称性变了，适合的振型也会变。利用空间的对称性来分解函数，是<a href="#duality">群上的调和分析</a>关心的事。</p>
         <p>在下方图版选“琴弦驻波”，把第一条弦的阶数调到 2。振动时，弦的中点始终不动。从中点拨弦，恰好激发不了这一阶。<a href="#pluck">第一章的拨弦实验</a>会算出其他泛音的振幅。</p>
         <figure class="plate-chamber" id="modes">
           <div class="plate-frame">
@@ -346,6 +376,85 @@
             </span>
           </figcaption>
         </figure>
+        <p><strong>怎样控制整体？</strong> 许多微弱的波如果恰好同时到达波峰，相加后也会很高。即使不知道每个系数的确切值，我们仍想知道，给定总能量，峰会有多高，能持续多久。这类定量问题是<strong>实变调和分析</strong>的核心。我们要找的是对一整类输入都有效的<strong>估计</strong>。<a href="#bounds">第五章</a>会展示一个能量不变、峰值却没有上限的例子。先从四个数看起，看看一个很小的误差能被放大多少。</p>
+
+        <h3 id="four-points">热传导、随机游走和图像模糊有什么共同点？</h3>
+        <p>四个点围成一圈，第一点和第四点相邻。让每个点同时把自己的数值分一部分给左右邻居。比如每边分出 25%，第一个点就留下自己的一半，再收进两个邻居各自的四分之一。</p>
+        <p>甲从 <strong>8、2、4、2</strong> 开始，乙从 <strong>6、4、2、4</strong> 开始。把滑块拖到 25%，再切换三种解释。下方三幅小图把第一点再画一次，连成完整的一圈。虚线是初始形状，百分数表示还剩多少。</p>
+        <figure class="figure-spread folio-lab" id="mix-lab" aria-labelledby="mix-title">
+          <div class="lab-main">
+            <div class="mix-head">
+              <strong id="mix-title">四个点做一次平均</strong>
+              <div class="lab-switch" role="group" aria-label="选择四个数的含义">
+                <button type="button" data-mix-view="heat" aria-pressed="true">热传导</button>
+                <button type="button" data-mix-view="walk" aria-pressed="false">随机游走</button>
+                <button type="button" data-mix-view="image" aria-pressed="false">图像模糊</button>
+              </div>
+            </div>
+            <div class="mix-plot">
+              <div class="mix-key"><span id="mix-unit">温度（°C）</span><span class="mix-a">甲</span><span class="mix-b">乙</span></div>
+              <svg id="mix-plot" aria-hidden="true" viewBox="0 0 480 174">
+                <g class="mix-grid">
+                  <path d="M52 14H468M52 86H468M52 158H468"/>
+                  <text x="40" y="18">8</text><text x="40" y="90">4</text><text x="40" y="162">0</text>
+                </g>
+                <g class="mix-a">
+                  <polyline points="52,14 191,122 329,86 468,122"/>
+                  <circle cx="52" cy="14" r="4"/><circle cx="191" cy="122" r="4"/><circle cx="329" cy="86" r="4"/><circle cx="468" cy="122" r="4"/>
+                </g>
+                <g class="mix-b">
+                  <polyline points="52,50 191,86 329,122 468,86"/>
+                  <rect x="46" y="44" width="12" height="12"/><rect x="185" y="80" width="12" height="12"/><rect x="323" y="116" width="12" height="12"/><rect x="462" y="80" width="12" height="12"/>
+                </g>
+              </svg>
+              <table aria-label="甲乙两组的四点读数" aria-describedby="mix-unit">
+                <thead><tr><th scope="col">位置</th><th scope="col">一</th><th scope="col">二</th><th scope="col">三</th><th scope="col">四</th></tr></thead>
+                <tbody>
+                  <tr class="mix-a"><th scope="row">甲</th><td>8</td><td>2</td><td>4</td><td>2</td></tr>
+                  <tr class="mix-b"><th scope="row">乙</th><td>6</td><td>4</td><td>2</td><td>4</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="mix-controls">
+              <label class="lab-slider" for="mix-rate">每边分出<input type="range" min="0" max="25" value="0" step="1" id="mix-rate" aria-describedby="mix-reading"><output id="mix-value" for="mix-rate">0%</output></label>
+              <div class="lab-switch" role="group" aria-label="快速调节每边分出的比例">
+                <button type="button" data-mix-rate="0" aria-pressed="true">原值</button>
+                <button type="button" data-mix-rate="20" aria-pressed="false">20%</button>
+                <button type="button" data-mix-rate="25" aria-pressed="false">25%</button>
+              </div>
+            </div>
+            <div class="mix-factors" role="group" aria-label="平均后，各种起伏还剩原振幅的百分之几">
+              <span><svg aria-hidden="true" viewBox="0 0 64 28"><path d="M2 7H62"/><path class="mix-kept" d="M2 7H62"/></svg>平均值<b>100%</b></span>
+              <span><svg aria-hidden="true" viewBox="0 0 64 28"><path d="M2 3L17 14 32 25 47 14 62 3"/><path class="mix-kept" id="mix-low-line" d="M2 3L17 14 32 25 47 14 62 3"/></svg>起伏一次<b id="mix-low">100%</b></span>
+              <span><svg aria-hidden="true" viewBox="0 0 64 28"><path d="M2 3L17 25 32 3 47 25 62 3"/><path class="mix-kept" id="mix-high-line" d="M2 3L17 25 32 3 47 25 62 3"/></svg>起伏两次<b id="mix-high">100%</b></span>
+            </div>
+            <div class="lab-reading" id="mix-reading" role="status">甲减乙，四个差值为 2、−2、2、−2。每走一格，正负号都反转。</div>
+          </div>
+          <figcaption class="figure-note">
+            <strong id="mix-model">热量怎样从一处传到另一处？</strong>
+            <span class="plate-paragraph" id="mix-meaning">把铁环分成四段，各段热容量相同。每段的温度变化取决于它和两侧的温差。这是把热方程离散化后算的一小步。</span>
+            <span class="plate-paragraph" id="mix-example">每边分出 25% 时，甲的第一段温度变为 8 × 0.5 + 2 × 0.25 + 2 × 0.25 = 5 °C。</span>
+            <span class="plate-paragraph"><a id="mix-link" href="#heat-balance">看连续铁环上的热方程</a></span>
+          </figcaption>
+        </figure>
+        <p>为什么偏偏在 25% 时重合？看两组数的差。它是 <strong>2、−2、2、−2</strong>，沿环走一圈正好起伏两次。以第一点的差值为例，自己留下 1，左右各送来 −0.5，三项的和恰好为零。换成四个相同的数做平均，结果却丝毫不变。<strong>同一次平均，保留了常数，完全抹去了交替起伏。</strong></p>
+        <p>切回“热传导”，把滑块退到 20%。第一点的温差从 2 缩到 0.4，还能分清甲乙。要推回这部分原来的大小，就得把读数之差乘以 5，混在这个成分里的测量误差也会放大 5 倍。到 25% 时，哪怕测量完全准确，也无法仅凭结果区分两组输入。</p>
+        <details class="derivation-detail" id="four-modes">
+          <summary>拆开算一次　为什么四个数只需比较三个倍率？</summary>
+          <div class="derivation-detail-body">
+            <p>把每边分出的比例记为 \(r\)。每点保留 \(1-2r\)，左右邻居各贡献 \(r\)。把甲的读数记为 \(A\)，拆成三行，按列相加就能读回原数。乙恰好只有前两行。</p>
+            $$\begin{aligned}
+              A={}&amp;(4,4,4,4)\\
+              &amp;+(2,0,-2,0)\\
+              &amp;+(2,-2,2,-2).
+            \end{aligned}$$
+            <p>第一行各处相同，倍率是 1。第二行的左右邻居之和处处为零，倍率是 \(1-2r\)。第三行的邻居都等于自己的相反数，倍率是 \(1-4r\)。当 \(r=1/4\) 时，三行分别乘以 \(1,1/2,0\)，加起来就是 \(5,4,3,4\)。</p>
+            <p>一般的四点输入还要用到 \((0,1,0,-1)\) 这个方向。它是第二行的波平移一格后再缩小一半，倍率也为 \(1-2r\)。四种波形彼此正交，能表示任意四个数，其中两种共用一个倍率。</p>
+          </div>
+        </details>
+        <p>把这条规则用在同材质、等长等粗的铁环小段上，就是<a href="#heat-balance">热扩散的近似</a>。把更新前后的数都除以总和 16，就得到<a href="#random-walk">随机游走</a>前后的位置分布。把数值当作首尾相接的一行像素，它又是一次<a href="#convolution">模糊滤波</a>。三门学科共用一条更新公式，所以只要算清每种波被放大或缩小多少，三种结果就都能预测。</p>
+        <p>四个点只用四项就能拼回去。1753 年，<a href="#travelling">伯努利主张用驻波合成弦的任意初形</a>。这次可能要加无穷多项。后来傅里叶给出了求各项系数的办法，却还留下两个问题。只加前几十项，<a href="#convergence">误差有多大</a>？一直加下去，<a href="#carleson">能在哪些位置还原原来的值</a>？这场关于琴弦的争论，今天仍能在级数收敛的研究中找到。</p>
+        <p>还有一条路是把“频率”的含义拓宽。研究<a href="#dirichlet-primes">素数的余数</a>时，取代正弦波的是一组能区分余数的函数。它们和正弦波一样，也能靠正负相消挑出我们要的那一部分。文末的<a href="#connections">学科联系</a>整理了六个这样的问题。</p>
 
         <details class="derivation-detail" id="notation">
           <summary><span>阅读准备　振幅、相位和频率的单位</span></summary>
@@ -373,6 +482,7 @@
           <label class="diagram-range" for="travel-distance">传播路程<input id="travel-distance" type="range" min="0" max="100" step="1" value="25"><output id="travel-mark" for="travel-distance">0.25 L</output></label>
           <figcaption class="margin-fig-cap">上图把第 1、3、5 阶驻波叠起来逼近初形。下图用两列行波算出弦的实际位置。把路程拖到弦长的一半，两条虚线正好相反，弦会瞬间拉直。</figcaption>
         </figure>
+        <p>弦长、张力和材料决定了弦能按哪些频率振动。在理想模型里，这些频率是基频的整数倍，对应的振动叫作<strong>谐波</strong>。一次拨弦实际激起了哪些谐波，各有多强，还得看手指拨在哪里。这就把问题分成两步，先找出允许的振型，再算每种振型的系数。</p>
         <p>1713 年，英国数学家布鲁克·泰勒研究了两端固定的琴弦。如果把弦拉成半个正弦波，松手后它就按这个形状上下振动。只要知道中点此刻的位移，就能算出弦上其他各点的位置。</p>
         <p>用手指拨弦时，弦被拉成两条直线，在指尖处形成一个尖角。松手后，这个尖角会怎么动？</p>
         <p>1747 年，达朗贝尔写出了描述琴弦振动的<strong>波动方程</strong>。用今天的记号，设 \(u(x,t)\) 是弦在位置 \(x\)、时刻 \(t\) 的竖直位移。弦弯得越厉害，一小段弦两端的张力在竖直方向上就越难抵消，这段弦的加速度也越大。</p>
@@ -490,6 +600,7 @@
         <p>回到开头的问题。手指在弦的中点松开，那个尖角会怎么动？达朗贝尔的解给出了一个具体的回答。把初始折线的高度减半，复制两份，一份向左走，一份向右走。两列行波相加，原来的一处尖角就分成了向两端移动的两处折角，中间的弦暂时变成水平的一段。</p>
         <p>在<a href="#margin-fig-string">第一张边图</a>把传播路程拖到 \(L/4\)。两处折角已经到达弦长的 \(1/4\) 和 \(3/4\) 处。这里的左右指波形沿弦传播的方向。欧拉公式里正、负频率的两个转向，则用来描述弦上同一个点的振动。</p>
         <p>1753 年，丹尼尔·伯努利提出另一种算法。泰勒研究的正弦曲线是一种驻波的形状，弦还可以按两段、三段或更多段正弦弧组成的振型振动。伯努利主张，给每种振型选好振幅，把它们叠起来，就能还原手指松开时的弦形。</p>
+        <p>用今天的话说，伯努利选正弦有一个直接的好处。求两次空间导数，\(\sin(kx)\) 变成 \(-k^2\sin(kx)\)，形状原封不动。把函数变成它的二阶导数，这条规则叫作<strong>算子</strong>。算子作用后只乘上一个常数的非零函数，叫作它的<strong>本征函数</strong>。正弦的本征值就是 \(-k^2\)。弦的两端固定，又从所有 \(k\) 中挑出了允许的那些。</p>
         <div class="derivation-block">
           <div class="derivation-title">推导 1 · 从同一组初值求行波和驻波</div>
           <p><strong>达朗贝尔的行波解。</strong>令 \(\xi=x+ct,\ \eta=x-ct\)。链式法则给出 \(u_{tt}-c^2u_{xx}=-4c^2u_{\xi\eta}\)，所以在光滑区域里 \(u=F(\xi)+G(\eta)\)。若初始位移为 \(f\)，初速度为零，便有 \(F+G=f\) 和 \(F'=G'\)。两列波中的常数在相加时抵消，可以取 \(F=G=f/2\)。</p>
@@ -587,6 +698,7 @@ print(f"高度 {height:.4f}，还差 {1-height:.4f}")</code></pre>
             <p>最低两种不同频率分别对应 \(j_{0,1}\approx2.405\) 和 \(j_{1,1}\approx3.832\)，比值约为 1.59。边界形状改变后，挑选频率的条件也跟着改变了。可对照<a href="https://www.acs.psu.edu/drussell/Demos/MembraneCircle/circle.html">宾州州立大学的圆膜振型演示</a>，图中径向函数用<a href="https://dlmf.nist.gov/10.9#E2">贝塞尔积分公式</a>计算。</p>
           </div>
         </details>
+        <p>把弦换成鼓膜，仍然可以问哪些形状受力后只改变振幅。鼓面有两个空间方向，要把两个方向的二阶导数相加，得到<strong>拉普拉斯算子</strong>。在圆形鼓膜上，有的振型会让一整条直径保持静止，有的会让一整圈保持静止。今天研究一个空间的形状怎样决定它的振动频率，属于<strong>谱几何</strong>。<a href="#trace-formula">第五章</a>会把问题倒过来，从频率推断长度。</p>
         <p class="chapter-sources">资料与延伸　<a href="https://scholarlycommons.pacific.edu/euler-works/101/">欧拉档案《无穷分析引论》第一卷</a> · <a href="https://tildesites.geneseo.edu/~johannes/euler.pdf">第八章英译节选，第 132、133、138 节</a> · <a href="https://mathshistory.st-andrews.ac.uk/Extras/Archibald_music_3/">麦克图特数学史档案中的弦振动之争</a> · <a href="https://www.math.rug.nl/bernoulli/vorigelezingen/lezing02/lezing02.pdf#page=4">泽曼讲座中的行波解与历史年表</a> · <a href="https://www.gresham.ac.uk/watch-now/euler-300th-anniversary-lecture">欧拉与复指数</a></p>
       </section>
 
@@ -629,7 +741,9 @@ print(f"高度 {height:.4f}，还差 {1-height:.4f}")</code></pre>
             T(\theta,t)&amp;=a_0+\sum_{k=1}^{\infty}e^{-\alpha k^2t}A_k(\theta),\\
             A_k(\theta)&amp;=a_k\cos(k\theta)+b_k\sin(k\theta).
           \end{aligned}$$
-          <p>比较琴弦的波动方程和铁环的热方程。前者对时间求两次导数，每一阶都来回振荡。后者只求一次，每一阶温差都随时间缩小。阶数 \(k\) 加倍，温差减半所需的时间就缩短到原来的四分之一。时间足够长时，铁环各处的温度都趋近平均值 \(a_0\)。</p>
+        <p>琴弦和铁环为什么都能用三角函数？它们的方程里有同一个空间运算，沿长度求两次导数。两端固定的弦选出正弦，首尾相接的环则同时容许正弦、余弦和常数。选哪种形状来分解，要看空间运算和边界条件。选好以后，再看每种形状怎样随时间变化。</p>
+        <p>弦的方程对时间求两次导数，每一阶来回振荡。热方程只求一次，除常数外每一阶都在衰减。阶数 \(k\) 加倍，温差减半所需的时间就缩短到原来的四分之一。时间足够长时，铁环各处的温度都趋近平均值 \(a_0\)。</p>
+        <p><a href="#mode-pair">开篇两条正弦曲线</a>正是这样画的。用所选弦振型的周期 \(T\) 计时，从静止松手，位移乘上 \(\cos(2\pi t/T)\)。环上的第一阶温差乘上 \(e^{-\alpha t}\)。图中取 \(\alpha=2\log 2/T\)，于是当 \(t=T/2\) 时，前者乘以 \(-1\)，后者乘以 \(1/2\)。</p>
         </div>
         <h3 id="projection">怎样从初温算出每一阶的系数？</h3>
         <p>假设初温是 \(f(\theta)=50+2\cos\theta+3\cos(2\theta)\)。怎样单独取出第一阶的系数 2？把整个式子乘以 \(\cos\theta\)，再沿环求平均。常数项乘上余弦后平均为零，第二阶和第一阶相乘后平均也为零。只有 \(2\cos^2\theta\) 留下来，它的平均值是 1。再除以 \(\cos^2\theta\) 的平均值 \(1/2\)，就得到了 2。<label for="sn-4" class="margin-toggle sidenote-number" title="边注 4"></label><input type="checkbox" id="sn-4" class="margin-toggle" aria-label="显示边注 4"><span class="sidenote">欧拉在 1777 年的工作中已经用过类似的积分提取法。傅里叶把它和初始温度、边界条件、随时间变化的解连在了一起。</span></p>
@@ -818,6 +932,7 @@ print(f"高度 {height:.4f}，还差 {1-height:.4f}")</code></pre>
           </figcaption>
         </figure>
         <p>把时间调到 \(0.12\)。第一阶还剩 \(e^{-0.12}\approx0.8869\)，第五阶只剩 \(e^{-3}\approx0.0498\)。同样的初始振幅，第五阶的衰减率是第一阶的 25 倍，因为热方程中出现的是阶数的平方。</p>
+        <p>这也说明从一张温度图倒推初温有多难。要恢复第五阶，测量值连同误差都要乘 \(e^3\)，约为 20。阶数越高，放大得越厉害。和<a href="#mix-lab">开篇分出 25% 的实验</a>有一点区别，连续热方程在有限时间内的衰减因子始终大于零。理论上还能逐阶倒推，但很小的测量误差就可能毁掉高频细节。</p>
         <details class="derivation-detail code-example" data-file="02_heat.py">
           <summary><span>例 02　由阈值反推扩散时间</span><span class="code-lang">Python 标准库</span></summary>
           <div class="example-body">
@@ -853,6 +968,7 @@ k=5  振幅 0.0498  能量剩余 0.25%
           $$p_{m+1}-p_m=\tfrac12\Delta_x p_m.$$
         </div>
         <p>第二行的 \(\Delta_x p\) 是左右两点的概率之和减去中心点概率的两倍。每走一步，概率的变化等于这个二阶差分的一半。这和热方程的规律相同，热往低温处扩散，概率也从集中的地方向周围散开。</p>
+        <p><a href="#four-points">开篇的行人</a>还有机会留在原地。这里每步必走，走一步就从偶数点换到奇数点，再走一步又回到偶数点。原来那列正负交替的数，每次取左右邻居的平均，恰好整体反号。正是这个没有衰减的起伏，让下图的终点总是隔一格出现。</p>
         <p>走 \(n\) 步后，位移的方差是 \(n\)。把位移除以 \(\sqrt n\)，方差就固定为 1。随着步数增加，缩放后的位移分布趋向标准正态分布，它的密度正是取 \(2Dt=1\) 时的热核。</p>
         <figure class="folio-lab figure-spread" id="walk-lab" aria-labelledby="walk-title">
           <div class="lab-main">
@@ -914,6 +1030,7 @@ k=5  振幅 0.0498  能量剩余 0.25%
         <p>把铁环冷热交界处的温度改成 80&nbsp;°C，其他点都保持原样。这个改动只涉及一个点，不会改变任何积分，因此<a href="#series-lab">上一章算出的傅里叶系数</a>也一个都不会变。只凭系数，怎么可能知道交界处原来填的是多少度？</p>
         <p>1829 年，狄利克雷证明了三角级数在一类函数上究竟收敛到什么值。设 \(f\) 是有界周期函数，在一周期内有有限个单调段和有限个跳跃。把 \(-N\) 到 \(N\) 阶相加，记作 \(S_N(x)=\sum_{k=-N}^N\widehat f(k)e^{ikx}\)。随着 \(N\) 增大，在连续点，\(S_N(x)\) 趋于 \(f(x)\)。在跳跃点，它趋于左右极限的平均。</p>
         <p>铁环交界处两侧的温度是 80&nbsp;°C 和 20&nbsp;°C，因此级数在这里给出 50&nbsp;°C。单独改动交界点的温度，级数在这里的极限仍然不变。</p>
+        <p>从积分中能读出什么，取决于拿什么函数去乘。要挑出一个频率，傅里叶用正弦和余弦。要挑出一类整数，狄利克雷换掉了这组函数，却保留了同一个关键步骤，让不需要的项相互抵消。</p>
         <h3 id="dirichlet-primes"><span class="folio-year">1837 · 解析数论</span>狄利克雷怎样按余数筛选素数</h3>
         <p>13 和 19 都是素数，除以 4 却分别余 1 和 3。这两类素数是否都有无穷多个？1837 年，狄利克雷证明了更一般的结论。只要正整数 \(a,q\) 互素，等差数列 \(a,a+q,a+2q,\ldots\) 就含有无穷多个素数。</p>
         <p>傅里叶用正交性从温度曲线里分离出某一阶。狄利克雷要从整数里分离出某一个余数类。以模 4 为例，定义两个函数。对奇数，\(\chi_0\) 恒等于 1，\(\chi_4\) 在余 1 时取 \(+1\)，余 3 时取 \(-1\)。对偶数，两者都取 0。把这两个函数相加或相减，再除以 2，就得到只在指定余数类上取 1 的函数。</p>
@@ -924,6 +1041,7 @@ k=5  振幅 0.0498  能量剩余 0.25%
           \end{aligned}$$
         </div>
         <p>把 13 代入上式，两行分别得到 1 和 0。换成 19，结果正好相反。之所以选这两个函数，还有一个关键原因。它们都满足 \(\chi(ab)=\chi(a)\chi(b)\)。只要知道每个素数上的值，就能算出任意正整数上的值。这样的函数叫作<strong>狄利克雷特征标</strong>。只看模 4 可逆的两个余数 1 和 3，它们就是<a href="#duality">群的特征标</a>。</p>
+        <p>为什么能把正负号也叫作频率？把奇数都乘以 3，模 4 的两个余数 1 和 3 就互换了。\(\chi_0\) 保持原样，\(\chi_4\) 整体反号。这和<a href="#mix-lab">四点环</a>平移一格时，常数列不变、交替列反号完全一样。环上做的是加法，这里做的是乘法。<a href="#duality">群上的调和分析</a>会把这两种运算放在一起研究。</p>
         <details class="derivation-detail">
           <summary>为什么这两类素数都有无穷多个？</summary>
           <div class="derivation-detail-body">
@@ -950,6 +1068,7 @@ k=5  振幅 0.0498  能量剩余 0.25%
         </div>
         <p>取 \(t=0.01\)，左边有许多项不可忽略。右边的 \(\theta(100)\) 除了常数 1，最大的两项加起来也只有 \(2e^{-100\pi}\)。所以 \(\theta(0.01)\) 几乎就等于 10。</p>
         <p>更重要的是，这个等式把 \(t\) 和 \(1/t\) 联系起来。黎曼把不同 \(t\) 对应的高斯和加权积分，每个正整数 \(m\) 都会贡献一个因子 \(m^{-s}\)。这样就从高斯和回到了 \(\zeta(s)\)，并且能把积分中的对称性转化成 \(s\) 与 \(1-s\) 之间的关系。</p>
+        <p>用傅里叶分析的眼光看，对数把伸缩变成平移。把正数写成 \(x=e^u\)，将 \(x\) 乘以 2 就是给 \(u\) 加上 \(\log 2\)。于是 \(x^{-it}=e^{-itu}\) 在对数坐标里是一条普通的波。<strong>梅林变换</strong>正是沿这个坐标做的傅里叶分析，下面的实部参数还会给各个尺度加上不同的权重。</p>
         <details class="derivation-detail">
           <summary>积分里怎样出现 \(m^{-s}\) 和 \(\zeta(s)\)？</summary>
           <div class="derivation-detail-body">
@@ -1149,7 +1268,7 @@ N=79  x=0.0393  过冲 8.95%  误差 0.0712</samp></div>
           <p>因此普通部分和是该频段中均方误差最小的选择。连续函数在 \(L^2\) 中稠密，而费耶尔平均能用三角多项式一致逼近连续周期函数。合在一起说明 \(\|f-S_N\|_2\to0\)，由此得到帕塞瓦尔等式。</p>
           $$\|f\|_2^2=\sum_{k\in\mathbb Z}|\widehat f(k)|^2.$$
         </div>
-        <p>方波的平方几乎处处等于 1，所以总能量是 1。每保留一个正弦项，就从总能量中减去 \(b_k^2/2\)。对剩余的能量开平方，得到的就是实践 03 中的均方根误差。若希望整体误差最小，用普通部分和。若重建值必须留在原来的上下界内，可以用费耶尔平均。</p>
+        <p>方波的平方几乎处处等于 1，所以总能量是 1。每保留一个正弦项，就从总能量中减去 \(b_k^2/2\)。对剩余的能量开平方，得到的就是实践 03 中的均方根误差。在最高阶相同的三角多项式中，普通部分和的均方误差最小。若重建值必须留在原来的上下界内，可以用费耶尔平均。</p>
         <details class="derivation-detail">
           <summary>再走一步　用方波求奇数平方倒数之和</summary>
           <div class="derivation-detail-body">
@@ -1179,6 +1298,8 @@ N=79  x=0.0393  过冲 8.95%  误差 0.0712</samp></div>
           \end{aligned}$$
           <p>同样的推理在有限数组上也成立，但数组下标会绕回起点。用 \(N\) 点离散傅里叶变换（DFT）时，\(y[n]=\sum_{j=0}^{N-1}h[j]x[(n-j)\bmod N]\)，于是 \(Y[k]=H[k]X[k]\)。</p>
         </div>
+        <p><strong>这条乘法规则有什么用？</strong> 回到<a href="#mix-lab">开篇的四个点</a>，把每边分出去的比例记为 \(r\)。四点卷积核就是 \([1-2r,r,0,r]\)。把它变到频域，四个乘数依次为 \(1,1-2r,1-4r,1-2r\)。我们在图里直接算出的三个倍率，正是这组数。</p>
+        <p>如果要还原输入，就得逐项除以这些乘数。一个乘数为零，那个频率就丢失了。一个乘数很小，那个频率的噪声就会被放大。<a href="#ofdm">无线通信</a>要设法补偿这组乘数，<a href="#imaging">成像</a>则要判断漏掉了哪些频率。两个领域都要处理信息能否恢复的<strong>逆问题</strong>。</p>
         <h3 id="circular" class="case-heading" data-short="区分循环卷积与线性卷积"><span>实践 04</span>区分循环卷积和线性卷积</h3>
         <p>选“单位脉冲”，再选“低通滑动平均”。这时输入只在 0 号位置等于 1，所以输出正好是卷积核本身。核把权重 0.34 给自己，左右邻点各得 0.33。0 号点的左邻居是 7 号点，最后一个位置理应亮起来。</p>
         <figure class="plate-chamber" id="conv-plate">
@@ -1272,12 +1393,14 @@ assert np.allclose(y, np.convolve(x, h))</code></pre>
         <nav class="section-map" aria-label="第四章分节">
           <a href="#luzin">卢津猜想</a><a href="#ramanujan">拉马努金猜想</a><a href="#needle">挂谷问题</a><a href="#lp">可积性</a><a href="#uncertainty">时频下界</a><a href="#gabor">高斯波包</a><a href="#duality">群对偶</a><a href="#spherical">球谐函数</a><a href="#gabor-history">通信与点集</a>
         </nav>
+        <p>一张频谱留下了两类问题。知道各阶系数，能不能在指定位置还原原函数？这要比较不同的<strong>误差标准</strong>。换到球面或整数上，究竟该拿什么充当“某一阶”？这要找出空间的<strong>对称性</strong>。前一条路通向实分析中的估计，后一条通向群的表示论。</p>
         <h3 id="luzin"><span class="folio-year">1915 · 实分析</span>卢津猜想问的是哪一种收敛？</h3>
         <p>回到铁环上，设初温 \(f\) 只满足平方可积。由<a href="#parseval">帕塞瓦尔等式</a>，增加傅里叶级数的项数，整圈的均方误差会趋于零。现在把温度计固定在一点。级数算出的温度也会趋于这个点的初温吗？</p>
         <p>单凭均方误差还不能断定。每次误差很大的区域即使很小，也可能不断移动，反复经过同一个位置。下文的<a href="#lp">区间例子</a>会演示这种情形。</p>
         <p>1915 年，卢津在博士论文中猜想，对每个平方可积函数，傅里叶部分和会在<strong>几乎每一点</strong>收敛到原函数。也就是说，所有例外点合起来的长度为零。1966 年，<a href="#carleson">卡尔森证明了卢津猜想</a>。</p>
 
         <h3 id="ramanujan"><span class="folio-year">1916 · 模形式</span>拉马努金发现的系数乘法规律</h3>
+        <p>先换一个问题。卢津从函数出发，问它的系数能否把它还原。拉马努金研究的函数具有额外的对称性，问题变成了这些对称性会给系数加上什么限制。</p>
         <p>一个无穷乘积展开后，第 2 项的系数是 −24，第 3 项是 252。两数相乘得到 −6048，恰好是第 6 项的系数。换成别的下标，什么时候还能这样相乘？</p>
         <p>1916 年，拉马努金研究了这个乘积的系数 \(\tau(n)\)。取 \(z=x+iy\)，其中 \(y&gt;0\)，令 \(q=e^{2\pi iz}\)。因为 \(|q|=e^{-2\pi y}&lt;1\)，可以把乘积展开为</p>
         <div class="math-block">
@@ -1300,6 +1423,7 @@ assert np.allclose(y, np.convolve(x, h))</code></pre>
         <p class="chapter-sources">数学背景　<a href="https://encyclopediaofmath.org/wiki/Luzin_problem">《数学百科全书》的卢津问题</a> · <a href="https://metaphor.ethz.ch/x/2022/fs/401-4118-22L/notes/modular%20forms_1-19.pdf#page=25">苏黎世联邦理工学院的模形式讲义</a> · <a href="https://math.mit.edu/~drew/vantage/SwaminathanSlides.pdf#page=20">拉马努金的三项猜想及历史</a></p>
 
         <h3 id="needle"><span class="folio-year">1917 · 平面几何</span>挂谷的转针问题</h3>
+        <p>许多束狭窄的波从不同方向穿过同一片区域时，那里可能出现很高的峰。只画出每束波经过的一段直线，问题就变成了几何问题。朝向各不相同的线段能挤进多小的区域？数学家后来发现，这与挂谷最初研究的转针问题密切相关。</p>
         <p>1917 年，挂谷宗一提出一个几何问题。一根长为 1 的针在平面上连续转过半圈，至少要扫过多大的面积？如果固定针尾，扫出的是面积为 \(\pi/2\) 的半圆。改为固定中点，两端各扫出半径为 \(1/2\) 的半圆，总面积就降到了 \(\pi/4\)。</p>
         <p>如果中点也能移动，让针在不同方向扫过的区域尽量重叠，还能省下多少面积？拖动下图的角度，同时观察两根针。第一根针的中点固定，第二根针的中点沿虚线圆移动。</p>
         <figure class="folio-lab figure-spread" id="needle-lab" aria-labelledby="needle-title">
@@ -1350,7 +1474,7 @@ assert np.allclose(y, np.convolve(x, h))</code></pre>
         </details>
         <p>不要求区域是凸集时，可以让针连续掉头，扫过的面积任意小。还有一个相关的问题，只要求集合在每个方向上都含有一条单位线段，不要求这些线段能通过连续运动互相转到。贝西科维奇构造出了这样的平面集合，面积恰好为零。</p>
         <p>既然面积可以为零，这些集合会不会像直线一样只有一维？在平面上，无论怎样安排这些线段，集合的豪斯多夫维数都是 2。</p>
-        <p><strong>挂谷集合猜想</strong>把这个结论推广到 \(d\) 维欧氏空间，断言这样的集合一定有豪斯多夫维数 \(d\)。<a href="#space-lab">三维实验</a>展示了移动线段的中点如何改变所占的体积。到 <a href="#restriction">1967 年的傅里叶限制问题</a>，要估计的是许多方向不同的细长波包能重叠多少。<a href="#wave-2026">第八章</a>会说明这类估计怎样推出满维结论。</p>
+        <p><strong>挂谷集合猜想</strong>把这个结论推广到 \(d\) 维欧氏空间，断言这样的集合一定有豪斯多夫维数 \(d\)。<a href="#space-lab">三维实验</a>展示了移动线段的中点如何改变所占的体积。要把这个问题用在调和分析里，得把线段加粗成细管。为什么一个方向对应一根管？<a href="#restriction">第五章的球冠图</a>会算出它的长和宽。</p>
         <p class="chapter-sources">问题沿革　<a href="https://homepage.univie.ac.at/florian.fuernsinn/wp-content/uploads/2024/01/The-Kakeya-Problem.pdf#page=5">转针问题与挂谷集合的区别</a> · <a href="https://www.iaa.tu-bs.de/konmerz/ss21/fr/material/5kakeyarestriction.pdf#page=9">贝西科维奇构造与限制问题</a></p>
 
         <h3 id="lp"><span class="folio-year">1923 · 函数空间</span>从平方可积放宽到可积，会怎样？</h3>
@@ -1480,6 +1604,9 @@ for sigma in (0.9, 1.8):
         </figure>
         <p>第一章的<a href="#euler">欧拉公式</a>给出了一个共同的规律。把 \(\chi_k(x)=e^{ikx}\) 平移 \(y\)，整条波只多出一个因子 \(e^{iky}\)，因为 \(\chi_k(x+y)=\chi_k(x)\chi_k(y)\)。这条等式只用到加法。换到其他交换群上，满足同样乘法规则、模长为 1 的连续函数就能充当频率，叫作<strong>特征标</strong>。</p>
         <p>以四个首尾相连的采样点为例，每向右走一步都乘同一个相位 \(z\)。走四步必须回到原值，所以 \(z^4=1\)。可选的恰好是 \(1,i,-1,-i\)。取 \(z=i\) 就得到一列 \([1,i,-1,-i]\)，加起来为零，正好与常数列正交。</p>
+        <p>现在可以认出<a href="#four-modes">开篇的四种波形</a>。\(z=1\) 给出常数列，\(z=-1\) 给出正负交替列。\(z=i\) 的实部和虚部正好给出另外两种，\(z=-i\) 给出它的共轭。把每边分出 \(r\) 的平均规则作用在这样的波上，只需把它乘以</p>
+        <div class="math-block">$$1-2r+r(z+z^{-1}).$$</div>
+        <p>这里 \(z\) 和 \(z^{-1}\) 分别来自左右两次移位。代入四个值，就得到<a href="#convolution">第三章的整组乘数</a>。这解释了为什么同一套波形能处理许多种滤波器。只要操作是若干次循环移位的加权和，改变权重只会改变乘数。</p>
         <p>20 世纪 30 年代，庞特里亚金对偶理论给出了局部紧交换群上的一般结论。群 \(G\) 的特征标逐点相乘，又组成一个群 \(\widehat G\)，叫作<strong>对偶群</strong>。例如，圆周上的频率用整数编号，整数上的频率则由圆周上的角度标记。取两次对偶就会得到原来的群。具体地，原来的每个点 \(x\) 对应于函数 \(\chi\mapsto\chi(x)\)。<label for="sn-8" class="margin-toggle sidenote-number" title="边注 8"></label><input type="checkbox" id="sn-8" class="margin-toggle" aria-label="显示边注 8"><span class="sidenote">“紧”是拓扑性质。圆周是紧群，它的对偶是离散的整数群。整数群本身离散，对偶又是圆周。仅凭点的个数无法判断频谱的形状。</span></p>
         <figure class="ledger duality-table figure-spread">
           <div class="table-main">
@@ -1515,6 +1642,7 @@ for sigma in (0.9, 1.8):
         <p>铁环上的温度用正弦和余弦展开。要分析地球表面的温度，就要考虑空间里的旋转。先把一本书绕固定的水平轴转四分之一圈，再绕固定的竖轴转四分之一圈。把书放回原位，颠倒顺序再做一次，书的朝向就变了。也就是说，旋转群 \(\mathrm{SO}(3)\) 中的运算不满足交换律。</p>
         <p>复数相乘可以交换顺序，所以只用复数因子无法区分这两种旋转。矩阵相乘却能保留顺序。1927 年的彼得–外尔定理表明，在紧群上，可以用不可约酉表示的矩阵元展开平方可积函数。一个频率可以对应一整个矩阵。</p>
         <p>球面上的点只记录方向。把一个固定方向旋到同一个终点，有许多种转法，所以球面可以写成 \(\mathrm{SO}(3)/\mathrm{SO}(2)\)。在球面上，相应的展开用球谐函数 \(Y_\ell^m\)。\(\ell=0\) 给全球平均，\(\ell=1\) 的三个基函数可取成与 \(x,y,z\) 成比例的函数。例如温度 \(15+3z\) 只含平均和南北差异两部分。</p>
+        <p>把地球转过一个角度，原来的南北温差可能变成东西温差。单独一个 \(z\) 不够用了，可是无论怎样旋转，新的温差总能写成 \(ax+by+cz\)，不会变出更细的斑纹。这三个函数合在一起，起的作用就像圆周上单独一条复指数波。用一组在变换下保持封闭的函数代替一条波，是走向<a href="#langlands">自守表示</a>的重要一步。</p>
         <p>以单位球为例，\(z\) 是纬度的正弦。纬线围成的窄带面积为 \(2\pi\,dz\)，因此只依赖 \(z\) 的量，其全球平均就是 \(\frac12\int_{-1}^{1}(\cdot)\,dz\)。设测得的温度为上面的 \(T=15+3z\)。由对称性，\(z\) 的平均值为 0，\(z^2\) 的平均值为 \(1/3\)，所以 \(T\) 的平均值为 15，\(Tz\) 的平均值为 1。</p>
         <p>像在<a href="#projection">铁环上做投影</a>那样，再除以 \(z\) 自己的平方平均，便找回系数 \(1/(1/3)=3\)。北极为 18，南极为 12。若数据按等间距的纬度排列，直接平均每一行会给两极过多的权重，计算时还得考虑各行覆盖的面积。</p>
         <p class="chapter-sources">资料与延伸　<a href="https://plato.stanford.edu/entries/qt-uncertainty/">不确定性原理的历史与表述</a> · <a href="https://encyclopediaofmath.org/wiki/Pontryagin_duality">庞特里亚金对偶定理</a> · <a href="https://terrytao.wordpress.com/2011/01/23/the-peter-weyl-theorem-and-non-abelian-fourier-analysis-on-compact-groups/">陶哲轩的彼得–外尔定理讲义</a></p>
@@ -1535,8 +1663,9 @@ for sigma in (0.9, 1.8):
       <section id="s5" data-epoch="1952 — 1968">
         <h2>五、1952–1968　衍射、FFT 与朗兰兹纲领</h2>
         <nav class="section-map" aria-label="第五章分节">
-          <a href="#hilbert">奇异积分</a><a href="#envelope">振动包络</a><a href="#diffraction">衍射与相位</a><a href="#trace-formula">迹公式</a><a href="#fft">快速算法</a><a href="#sampling-theorem">采样条件</a><a href="#carleson">几乎处处收敛</a><a href="#flatness">平坦多项式</a><a href="#restriction">限制猜想</a><a href="#langlands">朗兰兹纲领</a>
+          <a href="#hilbert">奇异积分</a><a href="#bounds">能量与峰值</a><a href="#envelope">振动包络</a><a href="#diffraction">衍射与相位</a><a href="#trace-formula">迹公式</a><a href="#fft">快速算法</a><a href="#sampling-theorem">采样条件</a><a href="#carleson">几乎处处收敛</a><a href="#flatness">平坦多项式</a><a href="#restriction">限制猜想</a><a href="#langlands">朗兰兹纲领</a>
         </nav>
+        <p>上一章问，哪些函数可以充当频率？现在给这些频率分别乘上一个数，再把它们合起来。工程师可以用这种办法滤波。分析学家还得回答，换成任何一段输入，滤波后会不会出现无法控制的尖峰？从一台机器的振动记录里，我们可以同时看到这两个问题。</p>
         <p>传感器记录到每秒 80 次的机械振动，振幅每秒只变化 3 次。要看出振幅变化，直接取信号的绝对值并不管用。每当信号经过零点，读数就会降到零。要是能同时得到一个相差四分之一周期的信号，就可以利用 \(\cos^2\theta+\sin^2\theta=1\) 消去快速振动。怎样从同一份记录算出这个信号？</p>
 
         <h3 id="hilbert">希尔伯特变换怎样把余弦变成正弦</h3>
@@ -1555,6 +1684,16 @@ for sigma in (0.9, 1.8):
         </div>
         <p>第一章把余弦分成了正、负频率两项。希尔伯特变换让正频率顺时针转四分之一圈，负频率逆时针转四分之一圈。两项相加，原来的余弦就变成了正弦。</p>
         <p>用公式表示，角频率为 \(\omega\) 的分量乘上了 \(-i\,\operatorname{sgn}(\omega)\)。这种按频率分别相乘的因子叫作<strong>傅里叶乘子</strong>。这里的乘子除了在零点，模长都等于 1，所以由普朗歇尔等式，变换前后在实线上的 \(L^2\) 范数相同。</p>
+        <h3 id="bounds">能量完全不变，峰值会怎样？</h3>
+        <p>给希尔伯特变换输入一个矩形脉冲，在 \(0&lt;x&lt;1\) 取 1，别处取 0。只看脉冲右侧的 \(x&gt;1\)，积分里没有奇点，可以直接算。</p>
+        <div class="math-block">$$\begin{aligned}
+        Hf(x)&amp;=\frac1\pi\int_0^1\frac{dy}{x-y}\\
+        &amp;=\frac1\pi\log\frac{x}{x-1}.
+        \end{aligned}$$</div>
+        <p>让 \(x\) 从右边靠近 1，输出可以任意大。输入最高只有 1，输出却没有有限的上界。由普朗歇尔等式，输出的平方积分仍然等于 1。高峰占的区域极窄，并不妨碍能量保持不变。<a href="#gibbs">吉布斯过冲</a>也提醒过我们，平均误差和最高峰要分开检查。这里的峰甚至可以无限增高。</p>
+        <p>现代调和分析常把这种问题写成一句话。用一条规则 \(T\) 处理输入 \(f\)，能否找到一个<strong>对所有输入都适用</strong>的常数 \(C\)，使</p>
+        <div class="math-block">$$\|Tf\|_p\le C\|f\|_p\;?$$</div>
+        <p>竖线里的量是<a href="#lp">第四章的大小标准</a>。对这个变换，按能量的平方根衡量，\(p=2\) 时可以取 \(C=1\)。若按峰值衡量，刚才的脉冲排除了这样的常数。对 \(1&lt;p&lt;\infty\)，有一个只依赖于 \(p\) 的常数可用。<strong>同一个变换能保证什么，要连同衡量方式一起说。</strong></p>
         <details class="derivation-detail">
           <summary>推导　从主值积分算出频率乘子</summary>
           <div class="derivation-detail-body">
@@ -1788,6 +1927,7 @@ peak(124, 256)</code></pre>
         <h3 id="carleson"><span class="folio-year">1966 · 卢津猜想</span>卡尔森如何控制所有阶数的部分和</h3>
         <p>1966 年，伦纳特·卡尔森证明了<a href="#luzin">卢津猜想</a>。圆周上的函数只要平方可积，傅里叶部分和就几乎处处收敛到原函数。1968 年，亨特把结论推广到 \(1&lt;p&lt;\infty\) 的 \(L^p\) 函数。柯尔莫哥洛夫的反例说明，这个范围不能包含 \(p=1\)。</p>
         <p>第四章的<a href="#lp">区间例子</a>中，每个函数的误差都只集中在一小段上，但每个点都反复落入这些小段。要排除这种可能，得在同一个点上同时检查所有阶数。用现代记号，先取各阶部分和绝对值的上确界，得到<strong>极大部分和</strong> \(S^*f(x)=\sup_{N\ge0}|S_Nf(x)|\)。</p>
+        <p>为什么需要再证明一个定理？按<a href="#parseval">帕塞瓦尔等式</a>，截去高频只会减少能量，所以每个固定的 \(N\) 都有 \(\|S_Nf\|_2\le\|f\|_2\)。可是 \(S^*\) 允许每个位置自己挑最坏的 \(N\)。好比把同一场景连拍多张，在每个像素上分别挑出历次最亮的值，合成图的总亮度就可能超过任何一张原照。卡尔森的成果说明，即便逐点这样挑，傅里叶部分和仍有统一的 \(L^2\) 估计。</p>
         <details class="derivation-detail">
           <summary>证明的最后一步　有了极大估计，怎样推出几乎处处收敛？</summary>
           <div class="derivation-detail-body">
@@ -1797,7 +1937,7 @@ peak(124, 256)</code></pre>
             <p>这个推理说明极大估计为什么关键。真正困难的部分是证明估计本身，需要同时追踪各个频段在不同位置的贡献。</p>
           </div>
         </details>
-        <p class="chapter-sources">资料与延伸　<a href="https://www.math.ucla.edu/~tao/247a.1.06f/notes1.pdf">希尔伯特变换讲义</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.hilbert.html">解析信号与包络</a> · <a href="https://www.kcl.ac.uk/photo-51-and-the-discovery-of-dna">伦敦国王学院的 51 号照片档案</a> · <a href="https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Online_Dictionary_of_Crystallography_%28IUCr_Commission%29/05%3A_Structure_Determination/5.07%3A_Phase_problem">国际晶体学联合会词典的相位问题</a> · <a href="https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Cooley65.pdf">库利与图基的论文</a> · <a href="https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/80ec6fb9bd027f30adcdc16577e8ab16_samplingdft.pdf">MIT 的采样与有限记录讲义</a> · <a href="https://terrytao.wordpress.com/2020/05/14/247b-notes-4-almost-everywhere-convergence-of-fourier-series/">卡尔森–亨特定理讲义</a></p>
+        <p class="chapter-sources">资料与延伸　<a href="https://www.math.ucla.edu/~tao/247a.1.06f/notes1.pdf">实变调和分析与算子估计</a> · <a href="https://www.math.ucla.edu/~tao/247a.1.06f/notes4.pdf#page=5">希尔伯特变换与乘子</a> · <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.hilbert.html">解析信号与包络</a> · <a href="https://www.kcl.ac.uk/photo-51-and-the-discovery-of-dna">伦敦国王学院的 51 号照片档案</a> · <a href="https://chem.libretexts.org/Bookshelves/Inorganic_Chemistry/Online_Dictionary_of_Crystallography_%28IUCr_Commission%29/05%3A_Structure_Determination/5.07%3A_Phase_problem">国际晶体学联合会词典的相位问题</a> · <a href="https://www.cs.jhu.edu/~misha/ReadingSeminar/Papers/Cooley65.pdf">库利与图基的论文</a> · <a href="https://ocw.mit.edu/courses/2-161-signal-processing-continuous-and-discrete-fall-2008/80ec6fb9bd027f30adcdc16577e8ab16_samplingdft.pdf">MIT 的采样与有限记录讲义</a> · <a href="https://terrytao.wordpress.com/2020/05/14/247b-notes-4-almost-everywhere-convergence-of-fourier-series/">卡尔森–亨特定理讲义</a></p>
 
         <h3 id="flatness"><span class="folio-year">1966 · 多项式与信号设计</span>利特尔伍德的平坦性猜想</h3>
         <p>发出 \(N\) 个等间距脉冲，每个振幅只许取 \(+1\) 或 \(-1\)。把符号记为 \(\varepsilon_k\)，沿单位圆读出频谱，就得到利特尔伍德多项式。</p>
@@ -1821,6 +1961,8 @@ peak(124, 256)</code></pre>
         <div class="math-block next-to-study">$$\|\widehat f\,|_{\mathbb S^{d-1}}\|_{L^q(d\sigma)}\le C\|f\|_{L^p(\mathbb R^d)}.$$</div>
         <p>这个问题也可以反过来问。给单位球面上每个方向 \(\omega\) 一个权重 \(g(\omega)\)，把相应的平面波相加，得到<strong>延拓算子</strong> \(Eg(x)=\int_{\mathbb S^{d-1}}g(\omega)e^{2\pi i x\cdot\omega}\,d\sigma(\omega)\)。知道各方向的权重，能否控制叠加后的波在整个空间里有多大？</p>
         <p>限制猜想的一种常用表述是，对有界的 \(g\)，只要指数 \(r&gt;2d/(d-1)\)，就应有 \(\|Eg\|_{L^r(\mathbb R^d)}\le C_r\|g\|_\infty\)。例如三维的门槛是 3。这个数可以直接从最简单的一束球面波里算出来。</p>
+        <p><strong>挂谷的针为什么出现在这里？</strong> 在边图里把球冠缩到角半径 \(1/10\)。这些方向十分接近的波，沿传播方向走约 100 个长度单位后才显著错开，横向只要走约 10 个单位。相位相近、能一起叠高的区域就像一根长管。改变方向会转动管子，调整相位能移动它。</p>
+        <p>于是有了两个层次的问题。几何学家问，来自不同方向的管子能覆盖多小的区域？调和分析还要问，管子重叠时，各束波究竟相长还是相消？<a href="#kakeya-3d">挂谷集合的维数</a>只回答前者的一部分，单凭满维结论还推不出这里的波幅估计。</p>
         <details class="derivation-detail">
           <summary>算出三维门槛　为什么不能直接取 \(r=3\)？</summary>
           <div class="derivation-detail-body">
@@ -1844,10 +1986,11 @@ peak(124, 256)</code></pre>
         <p class="chapter-sources">数学背景　<a href="https://annals.math.princeton.edu/2020/192-3/p06">利特尔伍德猜想的原始强度</a> · <a href="https://terrytao.wordpress.com/2020/03/29/247b-notes-1-restriction-theory/">陶哲轩的限制理论讲义</a> · <a href="https://www.pure.ed.ac.uk/ws/portalfiles/portal/368760504/Rudin_Stein_v2.pdf#page=4">斯坦 1967 年的观察与后续问题</a></p>
 
         <h3 id="langlands"><span class="folio-year">1967 · 朗兰兹纲领</span>朗兰兹为什么把伽罗瓦表示和自守形式联系起来？</h3>
+        <p>这一节回到调和分析的另一条路。刚才关心的是把许多波相加会出现多大的峰。现在要问，一个空间里到底有哪些可以单独研究的振动方式？在<a href="#spherical">球面</a>上，我们让旋转作用于函数，找出旋转只会在内部混合的那几组函数。在带有整数对称性的空间上做类似的分解，就会遇到数论。</p>
         <p>第三章里，<a href="#dirichlet-primes">特征标 \(\chi_4\)</a> 按余数给奇素数分了两类。这个正负号还可以从方程 \(x^2+1=0\) 的根读出来。因为 \(i^4=1\)，素数 \(p\) 除以 4 余 1 时有 \(i^p=i\)，余 3 时有 \(i^p=-i\)。这样，有限群上的特征标恰好记录了取 \(p\) 次幂怎样改变方程的根。</p>
         <p>这种对应在对称变换彼此交换时已有系统理论，称为<strong>类域论</strong>。当两次变换的先后顺序会影响结果时，还能找到这样的对应吗？1967 年，罗伯特·朗兰兹在给安德烈·韦伊的信中提出，用自守形式和它们的 \(L\) 函数研究这类问题。这封信成为<strong>朗兰兹纲领</strong>（Langlands program）的起点。</p>
         <p>用<a href="#ramanujan">拉马努金的模形式 \(\Delta\)</a> 可以看到一个二维的例子。第四章从无穷乘积里算出的 \(\tau(2)=-24\)，也会出现在一个二阶矩阵的对角线之和里。</p>
-        <p><strong>调和分析怎样得到 −24？</strong> 在圆周上，把 \(e^{ikx}\) 平移 \(a\)，它只多出因子 \(e^{ika}\)。知道每次平移产生的因子，就能确定频率 \(k\)。第四章的<a href="#spherical">旋转群</a>把这种分解推广到了矩阵表示。对带有算术对称性的空间作类似的分解，可以得到<strong>自守表示</strong>。</p>
+        <p><strong>调和分析怎样得到 −24？</strong> 先把圆周写成实线上相差整数的点彼此等同的空间。平移作用在周期函数上，每个 \(e^{2\pi ikx}\) 都能单独取出来研究。模形式也满足一组等同规则。除了 \(z\mapsto z+1\)，还有<a href="#ramanujan">第四章的 \(z\mapsto-1/z\)</a>，变换时还要计入权重。相应空间上的函数按群的作用分解，研究其中不可再分的成分，就是<strong>自守表示</strong>理论的一部分。</p>
         <p>具体到 \(\Delta\)，每个素数 \(p\) 对应一个赫克算子 \(T_p\)。它把模形式经过若干变换后的结果相加。这些算子彼此交换，作用在 \(\Delta\) 上都只会把它乘以一个数。在通常的归一化下，\(T_p\Delta=\tau(p)\Delta\)。所以 \(T_2\) 对应的本征值恰好是 −24。</p>
         <details class="derivation-detail">
           <summary>算一下　用 \(T_2\) 取回 \(-24\)</summary>
@@ -1861,6 +2004,7 @@ peak(124, 256)</code></pre>
         <p>对于 \(\Delta\)，德利涅构造了一个二维伽罗瓦表示。选定辅助素数 \(\ell\)，对 \(p\ne\ell\)，按算术弗罗贝尼乌斯的约定记矩阵为 \(F_p\)。联系两边的是下面这个等式。</p>
         <div class="math-block">$$\det(I-TF_p)=1-\tau(p)T+p^{11}T^2.$$</div>
         <p>对二阶矩阵，右边一次项的系数是迹的相反数，二次项的系数是行列式。选 \(\ell\ne 2\)，代入 \(p=2\)，得到 \(1+24T+2048T^2\)。因此矩阵的迹是 −24，行列式是 2048。第四章算过的 \(\tau(4)=(-24)^2-2048\) 正好用到了这两个数。</p>
+        <p>两种计算的分工在这里很清楚。调和分析在函数空间中找出一个共同本征函数，读出赫克算子把它乘了几倍。代数数论研究方程的对称变换，读出矩阵的迹。<strong>两边的数对每个合适的素数都相同</strong>，才是对应定理额外告诉我们的事实。单独做一次傅里叶展开推不出这一步。</p>
         <p>在下图换一个素数。比如选 3，\(\tau(3)=252\)，而 \(3^{11}=177147\)。代入递推式，就能预言第 9 项系数是 \(252^2-177147=-113643\)。图中还会直接展开乘积核对这个值。</p>
         <figure class="study-figure figure-spread" id="hecke-study">
           <div class="study-main">
@@ -1901,14 +2045,15 @@ peak(124, 256)</code></pre>
         <p><strong>函子性。</strong> 已知一个自守表示，怎样从它得到另一个群上的自守表示？以对称平方为例。假设在每个合适的素数处有两个特征值 \(\alpha,\beta\)，就能写出三个数 \(\alpha^2,\alpha\beta,\beta^2\)。困难在于，能否找到一个 \(\mathrm{GL}_3\) 的自守表示，在所有这些素数处同时给出指定的三个数？</p>
         <p>一般地，两个群的 \(L\) 群之间的同态规定了各处的特征值应当怎样变换。函子性原理预言，在适当的条件下，相应的自守表示也能从一个群转移到另一个群。</p>
         <p><a href="#deligne">德利涅</a>怎样限制这些特征值的大小？<a href="#wiles">椭圆曲线的模性</a>怎样把点数和傅里叶系数联系起来？把有理数域换成<a href="#function-fields">函数域</a>，再把函数换成<a href="#geometric-langlands">曲线上的几何对象</a>，这种对应又会变成什么？</p>
-        <p class="chapter-sources">原文与讲义　<a href="https://publications.ias.edu/sites/default/files/letter-to-weil-1967-01-xx_rpl_0.pdf">朗兰兹 1967 年致韦伊的信</a> · <a href="https://publications.ias.edu/sites/default/files/handwritten-ltw_rpl_7.pdf">手稿影印本</a> · <a href="https://abelprize.no/sites/default/files/2021-04/citation_English_Abel_2018%20Robert%20Langlands.pdf">阿贝尔奖的纲领解读</a> · <a href="https://math.berkeley.edu/~ltomczak/notes/Mich2022/MF_Notes.pdf">赫克算子与模形式</a> · <a href="https://www.icts.res.in/sites/default/files/seminar%20doc%20files/Galois%20representation_Lecture%202.pdf#page=38">伽罗瓦表示讲义</a> · <a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/cfthistory.pdf#page=17">Conrad 的类域论史与二次互反律</a></p>
+        <p class="chapter-sources">原文与讲义　<a href="https://www.math.toronto.edu/arthur/pdf/52.pdf">阿瑟谈调和分析与群表示</a> · <a href="https://publications.ias.edu/sites/default/files/letter-to-weil-1967-01-xx_rpl_0.pdf">朗兰兹 1967 年致韦伊的信</a> · <a href="https://publications.ias.edu/sites/default/files/handwritten-ltw_rpl_7.pdf">手稿影印本</a> · <a href="https://abelprize.no/sites/default/files/2021-04/citation_English_Abel_2018%20Robert%20Langlands.pdf">阿贝尔奖的纲领解读</a> · <a href="https://math.berkeley.edu/~ltomczak/notes/Mich2022/MF_Notes.pdf">赫克算子与模形式</a> · <a href="https://www.icts.res.in/sites/default/files/seminar%20doc%20files/Galois%20representation_Lecture%202.pdf#page=38">伽罗瓦表示讲义</a> · <a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/cfthistory.pdf#page=17">Conrad 的类域论史与二次互反律</a></p>
       </section>
 
       <section id="s6" data-epoch="1971 — 1996">
         <h2>六、1971–1996　成像、通信与时频分析</h2>
         <nav class="section-map" aria-label="第六章分节">
-          <a href="#tomography">CT 与 MRI</a><a href="#deligne">拉马努金界</a><a href="#stft">短时傅里叶变换</a><a href="#haar">小波</a><a href="#bearing-case">轴承实测</a><a href="#ofdm">OFDM 通信</a><a href="#sogge">局部光滑</a><a href="#wiles">模性与费马</a><a href="#hrt">HRT 猜想</a>
+          <a href="#tomography">CT 与 MRI</a><a href="#deligne">拉马努金界</a><a href="#stft">短时傅里叶变换</a><a href="#haar">小波</a><a href="#scales">跨尺度估计</a><a href="#bearing-case">轴承实测</a><a href="#ofdm">OFDM 通信</a><a href="#sogge">局部光滑</a><a href="#wiles">模性与费马</a><a href="#hrt">HRT 猜想</a>
         </nav>
+        <p>第五章里，一张衍射照片保留了各个频率的强度，却丢掉了相位。接下来的两种成像方法改变了测量方式。先弄清仪器究竟记录了哪个量，才能判断哪些细节可以重建，哪些需要补充测量。</p>
         <h3 id="tomography">CT 和 MRI 怎样测出一幅截面图？</h3>
         <figure class="margin-figure" id="margin-fig-ct-wavelet">
           <div class="margin-fig-head">
@@ -2014,6 +2159,7 @@ peak(124, 256)</code></pre>
           </figcaption>
         </figure>
         <p>为什么偏偏相隔 32 行？保留偶数频率行的掩膜可以写成 \([1+(-1)^{k_y}]/2\)。第一项把原图缩为一半，第二项多了 \(e^{i\pi k_y}\)，它相当于沿行方向平移半个周期。把两项相加，每一行就与相隔 32 行的邻居取了平均。</p>
+        <p>假如这两行的亮度分别是 8 和 2，折叠后都变成 5。换成 6 和 4，结果照样是 5。和<a href="#four-points">四点平均</a>一样，两个输入的差被测量过程消掉了。此时再精确的逆变换也补不回行间差异。<a href="#compressed">压缩感知</a>会改变采样方式，并利用图像本身的结构来缩小可能的答案范围。</p>
         <details class="derivation-detail code-example" data-file="09_imaging.py">
           <summary><span>例 09　同一张合成图检验两种成像公式</span><span class="code-lang">Python + NumPy</span></summary>
           <div class="example-body">
@@ -2039,6 +2185,7 @@ print("第 10、42 行亮度", rec[[10, 42], 23].round(3))</code></pre>
         <p class="chapter-sources">资料与延伸　<a href="https://engineering.purdue.edu/~malcolm/pct/CTI_Ch03.pdf#page=8">Kak 与 Slaney 的投影重建教材第 3 章</a> · <a href="https://ece-classes.usc.edu/ee591/library/Mansfield-NMR.pdf">曼斯菲尔德 1977 年的快速成像论文</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4613875/">MRI 的采样、频域与伪影</a></p>
 
         <h3 id="deligne"><span class="folio-year">1974 · 代数几何</span>德利涅怎样证明拉马努金的系数上界</h3>
+        <p>成像时，我们用测得的傅里叶系数推断原图。回到数论，问题的方向反了过来。已知一个函数具有很强的对称性，能不能预言它的傅里叶系数有多大？这正是<a href="#ramanujan">第四章留下的问题</a>。</p>
         <figure class="margin-figure margin-study" id="roots-study">
           <div class="margin-fig-head"><span class="margin-fig-label">边图 10 · 两个共轭特征值</span></div>
           <svg class="study-plot" id="roots-plot" viewBox="0 0 300 213" role="img" aria-label="两个特征值归一化后在单位圆上的位置"></svg>
@@ -2063,6 +2210,7 @@ print("第 10、42 行亮度", rec[[10, 42], 23].round(3))</code></pre>
         <p class="chapter-sources">证明背景　<a href="https://www.math.columbia.edu/~chaoli/docs/WeilII.html">德利涅定理与拉马努金猜想</a> · <a href="https://math.stanford.edu/~conrad/modseminar/pdf/L01.pdf#page=3">模形式的伽罗瓦表示</a></p>
 
         <h3 id="time-local">怎样判断两个频率出现的先后？</h3>
+        <p>知道每个系数有多大，仍然回答不了某些最简单的问题，比如一次故障发生在哪一秒。要保留时间信息，我们回到<a href="#gabor-history">伽柏的局部波包</a>。</p>
         <p>一台机器的振动频率在前半秒是 64&nbsp;Hz，后半秒变成 192&nbsp;Hz。把这段实信号倒放，整段记录的傅里叶幅度谱完全不变。仅凭两座谱峰，无法判断机器是先快后慢还是先慢后快。第四章介绍的<a href="#gabor-history">伽柏波包</a>提供了另一种办法。每次只分析一小段，再按时间顺序排列结果。</p>
         <h3 id="stft" class="case-heading" data-short="用短时傅里叶变换定位变速"><span>实践 10</span>用短时傅里叶变换定位频率切换</h3>
         <p>取长度为 \(L\) 的窗 \(w\)，每次向前移动 \(H\) 个样本。每个小片段先乘窗，再单独做一次 DFT。把结果按时间排成列，就得到短时傅里叶变换（STFT）。把模平方用颜色画出来，便是一种时频谱图。</p>
@@ -2199,11 +2347,25 @@ assert np.allclose(np.sum((x-y)**2), np.sum((d-kept)**2))</code></pre>
           </div>
         </details>
         <details class="derivation-detail worked-note"><summary><span>补充推导　第二层小波分解如何找回跳变</span></summary><div class="derivation-detail-body"><p>取四个读数 \([2,2,8,8]\)，第一层的两个细节都是零，但近似系数为 \(2\sqrt2\) 和 \(8\sqrt2\)。再对近似系数做一次分解，就得到细节 \(-6\)。逐层处理低频部分，正是多分辨率分析的基本动作。</p></div></details>
-        <p class="chapter-sources">资料与延伸　<a href="https://abelprize.no/sites/default/files/2021-04/citation_en_2017_Yves_Meyer.pdf">2017 年阿贝尔奖对小波理论发展的介绍</a></p>
+        <h3 id="scales">分开看各个尺度，怎样估计整体？</h3>
+        <p>把四个读数 \(2,2,8,8\) 两两比较，第一对和第二对内部都没有变化。把相邻两点先取平均，再比较左右两半，一下就看到了从 2 到 8 的跳变。第一层细节里看不到的突变，到了第二层就很明显。</p>
+        <p>这四个数可以写成一条平的底线 \((5,5,5,5)\) 加上 \((-3,-3,3,3)\)。两行的内积为零，平方和可以直接相加，\(100+36=136\)。<a href="#parseval">第三章</a>按频率分摊能量，正交小波把能量分给不同位置、不同尺度的细节。两次计算都靠正交性。</p>
+        <p>能量容易算，峰有多集中却更难判断。现代调和分析有一种常用的做法，把频率按倍数分段，例如让几组滤波器分别关注 100、200、400 Hz 附近。每一段里频率相差不大，可以先单独估计，再把各段的结果合起来。<strong>利特尔伍德–佩利理论</strong>说明，在一大类衡量标准下，这样分段仍能估计原信号的大小。</p>
+        <details class="derivation-detail" id="square-function">
+          <summary>进阶　频带可以重叠，为什么还用平方和？</summary>
+          <div class="derivation-detail-body">
+            <p>在实线上用一组光滑滤波器覆盖所有非零频率。第 \(j\) 个由同一个滤波器按 \(2^j\) 伸缩得到，只保留 \(|\xi|\) 约为 \(2^j\) 的频率。相邻频带可以重叠，各滤波器的权重在每个非零频率上加起来等于 1。记滤出的信号为 \(P_jf\)。</p>
+            <p>先在每个位置把各段振幅的平方相加，再开方，得到平方函数 \(Sf\)。对 \(1&lt;p&lt;\infty\)，利特尔伍德–佩利不等式给出</p>
+            $$Sf=\left(\sum_j|P_j f|^2\right)^{1/2},$$
+            $$c_p\|f\|_p\le\|Sf\|_p\le C_p\|f\|_p.$$
+            <p>两个正常数可以依赖于 \(p\) 和所选的滤波器，不能随输入改变。这是对整条信号取范数后才有的比较。在某一点，不同频段可能恰好相消，\(f(x)=0\) 而 \(Sf(x)\) 仍然很大。</p>
+          </div>
+        </details>
+        <p class="chapter-sources">资料与延伸　<a href="https://abelprize.no/sites/default/files/2021-04/citation_en_2017_Yves_Meyer.pdf">2017 年阿贝尔奖对小波理论发展的介绍</a> · <a href="https://www.math.ucla.edu/~tao/247a.1.06f/notes4.pdf#page=24">陶哲轩讲义中的平方函数估计，推论 5.4</a></p>
 
         <h3 id="bearing-case"><span class="folio-year">工业实践 · 旋转机械</span>用小波和包络谱识别轴承外圈的周期冲击</h3>
         <p>这台电机每秒转约 30 圈，外圈缺陷却会使轴承每秒受到约 107 次冲击。原因是轴转一圈，有好几颗滚珠先后经过同一处凹坑。每次碰撞都会引起一次短促的高频振动。</p>
-        <p>要从记录里量出两次冲击的间隔，先用小波选出包含这些振动的频带，再用<a href="#envelope">希尔伯特变换提取包络</a>。包络的起伏记录了每次振动何时增强。计算它的频谱，就能找出冲击的重复频率。</p>
+        <p>这道问题需要三种运算。<a href="#wavelets">小波分解</a>先找出短促冲击激发的高频振动。<a href="#envelope">希尔伯特变换</a>帮我们画出振幅随时间变化的包络。最后对包络做<a href="#fft">快速傅里叶变换</a>，读出冲击每秒重复多少次。滚珠碰撞后轴承振得多快，和滚珠多久碰到一次凹坑，是两个不同的频率。</p>
         <p>下图使用凯斯西储大学（CWRU）试验台的驱动端实测数据。先选“外圈缺陷”，记下“原始信号”中最高峰的频率。再选“合并 D₁、D₂”，观察 107&nbsp;Hz 附近和它的两倍、三倍频率处有没有峰。最后换成正常轴承，比较相同位置的幅值。</p>
 
         <figure class="folio-lab paired-lab" id="bearing-lab" aria-labelledby="bearing-title">
@@ -2322,6 +2484,7 @@ print(f[idx].round(2))</code></pre>
           \end{aligned}$$
         </div>
         <p>这次我们有意制造了<a href="#circular">第三章的循环卷积</a>。在同步准确、这段时间内信道不变的条件下，若信道响应长 \(L_h\)，循环前缀至少取 \(L_h-1\) 个样本。去掉前缀再做 FFT，每个子载波满足 \(Y[k]=H[k]X[k]\)。在无噪声且 \(H[k]\ne0\) 时，两边除以 \(H[k]\) 就还原了数据。</p>
+        <p>专看正负交替的那一路。延迟一拍恰好让它反号，半强度的回声把原信号削弱一半。接收端乘以 2 就能恢复这一路，噪声也会跟着加倍。若回声和原信号一样强，这一路会完全抵消，和<a href="#mix-lab">每边分出 25%</a> 时一样。循环前缀隔开了相邻符号，却无法保证每个频率都能通过。</p>
         <details class="derivation-detail code-example" data-file="12_ofdm.py">
           <summary><span>例 12　同一条回声信道，有无前缀各算一次</span><span class="code-lang">Python + NumPy</span></summary>
           <div class="example-body">
@@ -2356,6 +2519,7 @@ assert np.allclose(recover(1), X)</code></pre>
         <p>1991 年，索格提出了<strong>局部光滑猜想</strong>。先看欧氏空间中传播速度为 1 的半波。把初值 \(f\) 做傅里叶变换，每个频率 \(\xi\) 的系数都以角速度 \(|\xi|\) 旋转。</p>
         <div class="math-block">$$\widehat u(\xi,t)=e^{it|\xi|}\widehat f(\xi).$$</div>
         <p><a href="#heat-kernel">热方程</a>靠衰减高频让温度分布变得平滑。这里 \(e^{it|\xi|}\) 的模长始终是 1，没有哪一阶会衰减。变化的是各个频率之间的相位差，它决定了波峰什么时候叠加、什么时候分散。</p>
+        <p>还可以从<a href="#bounds">能量与峰值</a>的角度看。传播一小时或一秒钟，都不改变半波的总能量。某个地方的波峰却可能在一瞬间很高。局部光滑问题要量出这种高峰在空间里有多集中，又能持续多久。</p>
         <p>索格猜想，若把一段时间内的波一起计入 \(L^p\) 范数，可以降低对初值光滑度的要求。以三维的 \(p=3\) 为例，逐个时刻估计需要初值有 \(1/3\) 阶导数。对整个时空区域做估计，猜想预言有任意小的正阶光滑性就够了。</p>
         <p>困难在于一束波刚散开，别的波束可能又从另一个方向聚到一起。用<a href="#restriction">球冠对应的长管</a>描述每一束波，就会遇到挂谷问题中的细管重叠。<a href="#wave-2026">2026 年的局部光滑估计</a>也给出了傅里叶限制和挂谷问题的结论。</p>
 
@@ -2364,6 +2528,7 @@ assert np.allclose(recover(1), X)</code></pre>
         <p>里贝的降层定理给出了关键的推论。如果这条曲线是模的，就会存在一个权 2、级 2 的非零尖点形式。可是这个空间的维数为零。于是，假想的费马反例必定会产生一条<strong>不满足模性的半稳定椭圆曲线</strong>。</p>
         <p>一条椭圆曲线 \(E\) 是模的，具体意味着什么？对每个约化良好的素数 \(p\)，数出曲线在有限域 \(\mathbb F_p\) 上的点，包括无穷远点。把点数和 \(p+1\) 比较，得到偏差 \(a_p=p+1-\#E(\mathbb F_p)\)。模性要求存在<strong>同一个</strong>权 2 的模形式，使它在所有这些素数处的傅里叶系数都等于相应的 \(a_p\)。</p>
         <p>第五章中，<a href="#langlands">权 12 的 \(\Delta\)</a> 对应的多项式是 \(1-\tau(p)T+p^{11}T^2\)。对于椭圆曲线，权变成 2，多项式就变成 \(1-a_pT+pT^2\)。一个来自点数的偏差，出现在原来傅里叶系数的位置。</p>
+        <p>这就能看出调和分析在费马问题里具体做了什么。模性把一条曲线的点数问题转成了寻找某类对称函数的问题。降层定理又把候选函数限制在一个可以算清维数的空间里。空间里没有非零函数，就排除了对应的曲线。建立模性与降层本身，还需要代数数论的工具。</p>
         <p>怀尔斯证明了有理数域上的半稳定椭圆曲线全都满足模性。这与假想反例的弗赖曲线矛盾，费马反例因此不可能存在。</p>
         <details class="derivation-detail">
           <summary>证明思路　怀尔斯怎样把已知的模性推广到半稳定椭圆曲线？</summary>
@@ -2395,6 +2560,7 @@ assert np.allclose(recover(1), X)</code></pre>
         <nav class="section-map" aria-label="第七章分节">
           <a href="#modularity">模性定理</a><a href="#function-fields">函数域</a><a href="#compressed">压缩感知</a><a href="#s-duality">电磁对偶</a><a href="#fundamental-lemma">基本引理</a><a href="#decoupling">解耦与数论</a><a href="#flat-2020">平坦性</a><a href="#fno">神经算子</a><a href="#rope">位置编码</a><a href="#geometric-langlands">几何朗兰兹</a><a href="#kakeya-3d">三维挂谷</a>
         </nav>
+        <p>数论有两个看似相近的计数问题。椭圆曲线给出的一个整数，能等于某个模形式的<strong>傅里叶系数</strong>。给定方程有多少组整数解，又能等于一整串波的<strong>高次平均</strong>。前者要辨认哪一个函数与曲线对应，后者要估计许多波叠加后有多大。</p>
         <h3 id="modularity"><span class="folio-year">2001 · 有理数域</span>从椭圆曲线的点数算出傅里叶系数</h3>
         <p>2001 年，布勒伊、康拉德、戴蒙德和泰勒发表论文，去掉了怀尔斯定理中的<a href="#wiles">半稳定条件</a>。至此，有理数域上的每一条椭圆曲线都有了对应的模形式。怎样检验这种对应？可以在同一个素数处，分别做一次计数和一次乘法。</p>
         <p>取椭圆曲线 \(E:y^2=x^3-x\)，所有数都按模 5 计算。当 \(x=0,1,2,3,4\) 时，右边依次是 \(0,0,1,4,0\)。余数 0 只有一个平方根，1 和 4 各有两个。这样得到 \(1+1+2+2+1=7\) 个点，再加上无穷远点，共有 8 个点。因此 \(a_5=5+1-8=-2\)。</p>
@@ -2423,6 +2589,7 @@ assert np.allclose(recover(1), X)</code></pre>
         <p><a href="#imaging">实践 09</a> 中，隔行采样会让图像的两半叠在一起。用一个八点信号就能看出原因。把唯一的单位脉冲放在位置 1 或位置 5，两条频谱的比值为 \(e^{-2\pi i\,4k/8}=(-1)^k\)。只测偶数频点，两条信号完全无法区分。多测任意一个奇数频点，就能分清它们。</p>
         <p>两条信号都只有一个非零值，已经十分稀疏，选错采样位置仍然无法还原。从 2004 年起，坎代斯、龙贝格和陶哲轩研究随机抽取傅里叶系数时的精确恢复。他们证明，在一定的随机采样模型下，取得足够多的样本后，从符合测量的信号中选出 \(\ell^1\) 范数最小的一个，就能以高概率找回给定的稀疏信号。</p>
         <p>2007 年，Lustig、Donoho 和 Pauly 把这个思路用于快速 MRI。缩短采集时间需要少测一些频率。采样位置选得合适，误差就不会像隔行采样那样形成整齐的重影。图像本身可能处处都有信号，换到<a href="#haar">小波坐标</a>后，却往往只剩少数较大的系数。重建时就可以一边压小其余系数，一边检查预测频谱是否符合实测数据。</p>
+        <p>这里用到了两种分解。傅里叶系数告诉我们仪器实际测了什么，小波系数告诉我们哪些图像只需少量细节就能描述。即便两幅图都符合采样值，也可能只有一幅在小波坐标下足够稀疏。前面的单脉冲又提醒我们，稀疏性和采样方式必须一起考虑。</p>
         <details class="derivation-detail algorithm">
           <summary>伪代码　用软阈值重建欠采样图像</summary>
           <div class="derivation-detail-body">
@@ -2472,6 +2639,8 @@ assert np.allclose(recover(1), X)</code></pre>
           \end{aligned}$$
         </div>
         <p>展开 \(S^2\overline S^{\,2}\)，每一项对应四个整数。对 \(u\) 积分，和不相等的项全都变成零。再对 \(v\) 积分，平方和不相等的项也变成零。剩下的每组解恰好贡献 1。用到的正是<a href="#projection">第二章的正交性</a>。</p>
+        <p>这里还藏着一个几何条件。把每一项的两个频率写成点 \((n,n^2)\)，它们都落在一条抛物线上。截取一小段，曲线的切线方向变化很小。换一段，切线方向就变了。和<a href="#restriction">球冠产生长管</a>一样，这种弯曲会影响各段波能在多大的区域里同时增强。</p>
+        <p>把范围扩大到很多整数后，逐个数解变得困难。<strong>解耦估计</strong>用各小段的波分别有多强，来限制合起来的波有多强。由于刚才的积分恰好等于解数，分析中得到的上界也就成了整数解个数的上界。这是几何帮助数论的一条具体途径。</p>
         <details class="derivation-detail">
           <summary>维诺格拉多夫均值定理的主猜想，难在高次幂</summary>
           <div class="derivation-detail-body">
@@ -2497,6 +2666,7 @@ assert np.allclose(recover(1), X)</code></pre>
         <div class="math-block">
           $$v_{\rm next}=\sigma\!\left(Wv+\mathcal F^{-1}\!\big(R_k\widehat v(k)\big)\right).$$
         </div>
+        <p>把这层的频域部分和<a href="#convolution">卷积</a>对照。以前先规定一个核，再算每个频率的乘数。这里直接从数据里学每个频率上的矩阵。若只有一个通道，矩阵就退化成一个乘数。加上非线性以后，不同频率还会互相影响，整层的效果就不能只看一张乘数表了。</p>
         <details class="derivation-detail algorithm">
           <summary>伪代码　一次一维 FNO 层的前向计算</summary>
           <div class="derivation-detail-body">
@@ -2553,6 +2723,7 @@ for m, n in [(2, 4), (102, 104), (2, 3)]:
           </div>
         </details>
         <p>单个转角每隔一圈就会重复。多对坐标用不同角频率，能提供多组尺度不同的相位差。上面的等式只说明固定查询和键后，旋转引入的因子依赖相对位置。真实模型里内容向量还会随上下文改变，注意力权重也要经过缩放、掩码和归一化。</p>
+        <p>这两种模型借用的数学不同。傅里叶神经算子把一整个场分解到频域，逐频率计算。旋转位置编码用的是<a href="#duality">整数平移的表示</a>，把位置加法变成旋转的复合。它只需转动每对坐标，无须对整句做傅里叶变换。</p>
 
         <p class="chapter-sources">资料与延伸　<a href="https://arxiv.org/abs/2104.09864">RoFormer 原论文</a> · <a href="https://arxiv.org/abs/2010.08895">傅里叶神经算子原论文</a></p>
 
@@ -2654,7 +2825,8 @@ for m, n in [(2, 4), (102, 104), (2, 3)]:
         <nav class="section-map" aria-label="第八章分节">
           <a href="#unit-distance">单位距离</a><a href="#hrt-2026">HRT 反例</a><a href="#quasi-riemann">拟黎曼猜想</a><a href="#littlewood">超平坦多项式</a><a href="#wave-2026">局部光滑与挂谷</a>
         </nav>
-        <p>2026 年，研究者用 AI 找到了两类反例。在一类平面点集中，相距恰好为 1 的点对比猜想允许的更多。在时频分析中，十二个不同波包的加权和可以恰好为零。关于黎曼零点、平坦多项式和波方程的研究，还有一个共同的难点。一张图只能画有限多个点，证明却要说明结论对哪些高度、哪些长度或哪些维数都成立。</p>
+        <p>上一章研究怎样把频率分解和旋转写进模型。这一章研究人和模型怎样一起找反例、证明估计。使用 AI 是这些工作的共同背景，它们与调和分析的关系各有不同。</p>
+        <p>时频移位、三角多项式和波方程直接研究波能否相消、会在哪里集中。单位距离和黎曼零点分别属于离散几何与数论。前者可以借助平移和相关函数来计数，后者用到了<a href="#riemann">泊松求和与梅林变换</a>。</p>
         <p class="research-note"><strong>资料截至 2026 年 12 月 30 日。</strong> 以下分别注明模型提出的构造、研究者补充的论证和手稿陈述的结论。Lean 是检查形式化证明的系统。文中的验证范围以公开的<a href="https://github.com/openai/math/tree/main/lean/docs">形式化说明</a>为准。它只覆盖列出的数学命题，不能据此判断整份<a href="https://github.com/openai/math">研究手稿</a>是否通过期刊同行评审。</p>
 
         <h3 id="unit-distance"><span class="folio-year">5 月 · 离散几何与代数数论</span>埃尔德什单位距离猜想的反例</h3>
@@ -2672,11 +2844,12 @@ for m, n in [(2, 4), (102, 104), (2, 3)]:
         <p>用 \(U(N)\) 表示平面上 \(N\) 个点能形成的单位距离无序点对数的最大值。<a href="#gabor-history">埃尔德什猜想</a> \(U(N)=N^{1+o(1)}\)。也就是说，不管选多小的固定正数 \(\delta\)，只要 \(N\) 足够大，\(U(N)\) 最终都应小于 \(N^{1+\delta}\)。</p>
         <p><strong>反例。</strong> OpenAI 的内部模型构造出一系列点集。存在一个固定的 \(\delta&gt;0\)，可以找到任意大的 \(N\)，使单位距离点对数至少为 \(N^{1+\delta}\)。这就推翻了猜想。5 月 20 日，Alon 等人公布了人工核查和简化后的证明。Sawin 还给出了显式下界。有无穷多个 \(N\) 可以让点对数超过 \(N^{1.014}\)。精确的最大增长率仍未确定。</p>
         <p><strong>构造思路。</strong> 把两个点记作复数 \(z,w\)。它们相距 1，等价于差 \(z-w\) 落在单位圆上。这样就有了两个目标，既要找到很多恰好在单位圆上的数，又要让每个数都能反复写成点集里两点的差。证明选用一系列次数增长的数域构造这些差，同时控制点集的规模。</p>
+        <p>这里和<a href="#diffraction">衍射</a>有一条能算清的联系。把九个格点各放一个单位质量，衍射强度的逆傅里叶变换会告诉我们，每一种位移在点对中出现了几次。这叫<strong>自相关</strong>。只取长度为 1 的位移，就能数出单位距离点对。这个等式解释了如何计数，构造出特别多的点对还要依靠上面的数论方法。</p>
         <details class="derivation-detail">
           <summary>和傅里叶分析的联系　九个格点里数十二条边</summary>
           <div class="derivation-detail-body">
             <p>先看整数格上的点集 \(A=\{0,1,2\}^2\)。把图沿 \(v\) 平移，重合点数就是自相关 \(r_A(v)=\sum_x\mathbf1_A(x)\mathbf1_A(x+v)\)。向左、右、上、下平移一格，各有 6 个重合点。每一对被算了两次，所以答案是 \(4\times6/2=12\)。</p>
-            <p>对位移做傅里叶变换，得 \(\widehat{r_A}=|\widehat{\mathbf1_A}|^2\)。这正是<a href="#diffraction">衍射强度</a>里出现的平方模。平移重合次数可以从强度还原，即使各点的绝对位置依然未知。这个小例子解释怎样计数，真正推翻猜想还要靠前面的数域构造。</p>
+            <p>对位移做傅里叶变换，得 \(\widehat{r_A}=|\widehat{\mathbf1_A}|^2\)。取逆变换就能读回 \(r_A(v)\)。平移整个点集不改变任意两点的差，所以这些数仍然无法告诉我们点集的绝对位置。</p>
           </div>
         </details>
         <p class="chapter-sources">证据与后续　<a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/">模型构造与核查过程</a> · <a href="https://arxiv.org/abs/2605.20695">数学家重写的证明，§1.2</a> · <a href="https://arxiv.org/abs/2605.20579">显式指数 1.014 的后续论文</a></p>
@@ -2684,6 +2857,7 @@ for m, n in [(2, 4), (102, 104), (2, 3)]:
         <h3 id="hrt-2026"><span class="folio-year">8 月 · 时频分析</span>十二个时频移位推翻了 HRT 猜想</h3>
         <p>第六章证明过，若只改变频率，有限个不同的波包不可能完全抵消。允许时间和频率一起改变，<a href="#hrt">HRT 猜想</a>预言的线性无关性就不再成立。</p>
         <p>8 月，Faulhuber、Petersen、van Velthoven 和 Voigtlaender 给出了一个非零窗函数 \(g\)。选取十二个不同的时频位置，便能找到一组不全为零的系数，使十二个波包的加权和恒为零。即使要求 \(g\) 无穷次可微，而且它和各阶导数都快速衰减，反例依然成立。</p>
+        <p>具体会丢失什么？假如有一组系数能让波包相加为零，我们就能把它加到另一套合成系数上，得到完全相同的信号。失去的是用这组波包合成信号时系数的唯一性。<a href="#stft">短时傅里叶变换</a>走的是相反方向，给定信号和窗函数，逐个计算内积，得到的每一个读数仍然确定。</p>
         <p><strong>反例是怎样找到的？</strong> 论文第 1.2 节记载，研究者在搜索受阻时提出增加点数，并要求把存在性论证改成一组固定的时频位置。ChatGPT 在与作者的对话中提出了反例和证明策略。作者随后修正了一处证明错误，补齐计算，并把原来只保证三阶连续可微的窗函数改进到施瓦茨类。</p>
         <details class="derivation-detail">
           <summary>证明路线　把一个窗函数拆成两路，再解矩阵方程</summary>
@@ -2702,6 +2876,7 @@ for m, n in [(2, 4), (102, 104), (2, 3)]:
         <p><a href="#riemann">黎曼猜想</a>要求 \(\zeta(s)\) 的每个非平凡零点都落在实部为 \(1/2\) 的直线上。把 \(s\) 写成 \(\sigma+it\)，能否先在临界带 \(0&lt;\sigma&lt;1\) 的右侧划出一条固定宽度的区域，证明那里没有零点？</p>
         <p>这里“固定”是关键。无论虚部 \(t\) 有多大，都要用同一个 \(\theta&lt;1\)，排除 \(\sigma&gt;\theta\) 的零点。这就是<strong>拟黎曼猜想</strong>。</p>
         <p>OpenAI 9 月 30 日的手稿给出 \(\theta=7/8\)，范围包括 \(\zeta\) 函数和所有狄利克雷 \(L\) 函数。对 \(\zeta\) 函数，第三章的对称性还排除了实部小于 \(1/8\) 的非平凡零点。剩下的区域是宽度为 \(3/4\) 的竖带，黎曼猜想预言的位置则是一条直线。</p>
+        <p>为什么这里又会出现频率？把 \(s=\sigma+it\) 代入 \(n^{-s}\)，得到 \(n^{-\sigma}e^{-it\log n}\)。固定 \(\sigma\)，让 \(t\) 变化，每个正整数就贡献一条角频率为 \(-\log n\) 的波。整数相乘，频率相加。这个解释可以直接用于 \(\sigma&gt;1\) 的绝对收敛级数。要进入图里的区域，必须用解析延拓，不能直接把原级数加下去。</p>
         <figure class="study-figure zero-strip figure-spread">
           <div class="study-main">
             <div class="zero-chart" role="img" aria-label="按实部比较非平凡零点仍可能出现的范围。八分之七无零半平面结合对称性给出从八分之一到八分之七的区间。黎曼猜想只允许二分之一处。">
@@ -2728,6 +2903,7 @@ for m, n in [(2, 4), (102, 104), (2, 3)]:
 
         <h3 id="littlewood"><span class="folio-year">9 月 23 日至 10 月 5 日 · 实系数多项式</span>利特尔伍德多项式从平坦到超平坦</h3>
         <p>回到<a href="#flatness">利特尔伍德多项式</a>。把振幅除以 \(\sqrt N\)，记 \(A(\theta)=|P_N(e^{i\theta})|/\sqrt N\)。无论怎样改符号，\(A\) 的均方根都恰好为 1。<a href="#flat-2020">2020 年的结果</a>保证有办法让它在两个固定的正常数之间摆动。能不能把整条曲线都压进 1 附近越来越窄的带里？</p>
+        <p>用<a href="#bounds">第五章的标准</a>来问，均方根已经固定了，能不能连最坏的一点也管住？在图中选“全正号”，再改掉一两个符号。均方根那一栏始终不动，最大值和最小值却会改变。</p>
         <figure class="study-figure figure-spread" id="littlewood-study">
           <div class="study-main">
             <div class="study-controls">
@@ -2795,7 +2971,7 @@ for m, n in [(2, 4), (102, 104), (2, 3)]:
           </div>
         </details>
         <p><strong>证明思路。</strong> 先按半径把频率分层，只研究其中一层。再逐步改变滤波器，把整层分成越来越小的方向片。每个方向片对应一束波。直接相加各束波的振幅上界，会丢失它们彼此抵消的信息。手稿保留了平方展开中的交叉项，引入四元数蒙日–安培方程构造能量，再比较不同尺度的能量，得到关键的时空估计。</p>
-        <p>每束波在空间里集中在一根细管附近。要估计这些波叠加后的大小，就需要了解不同方向的细管能重叠多少。这也是波方程、傅里叶限制和挂谷问题的共同难点。</p>
+        <p>注意这次推理的方向。起初，人们用挂谷的细管来理解波为何能集中。这份工作先得到时空中的波动估计，再从中推出球面延拓和细管平均的估计，最后用后者限制挂谷集合的维数。几何提出的问题，反过来从波方程中得到了答案。</p>
         <div class="derivation-block">
           <div class="derivation-title">从同一束波看三种估计</div>
           <p><strong><a href="#restriction">傅里叶限制</a>。</strong> 手稿给出球面延拓在猜想范围内部的估计。以三维为例，当球面上的权重有界时，延拓后的波属于每个 \(r&gt;3\) 的 \(L^r\) 空间。第五章的<a href="#restriction">常数权重例子</a>解释了为什么不能包含 \(r=3\)。</p>
@@ -2808,10 +2984,83 @@ for m, n in [(2, 4), (102, 104), (2, 3)]:
         <h3 id="closing">回到琴弦上消失的 440 Hz</h3>
         <p>回到<a href="#tone-study">开篇的 A3 弦</a>，在中点拨一次。第二阶振型在这里有一个节点，因而第二阶的系数是零。把手指移到三分之一处，第二阶重新出现，这次消失的却是第三阶和它的整数倍。弦长和张力都没变，基频仍是 220&nbsp;Hz。</p>
         <p>如果只给你看振幅谱，能反推出手指拨在了哪里吗？在左边三分之一处拨弦，和在右边三分之一处拨弦，所有泛音的振幅都一样。第一章的<a href="#pluck">拨弦公式</a>给出的系数却有区别，奇数阶保持原号，偶数阶全部反号。要分清这两次拨弦，还得知道相位。</p>
+        <p>频谱图上少了一根谱线，可能有三种原因。弦上的第二阶从未被激起，四点平均把原有的交替起伏抵消了，成像仪器又可能根本没测某个频率。区分这三件事，要同时看<strong>原来的对象、施加的变换和最后留下的观测</strong>。</p>
+
+        <h3 id="connections">这些学科究竟共用了什么？</h3>
+        <p>沿时间读，琴弦、素数和无线通信相隔很远。换成按数学问题读，有些学科共用同一个公式，有些互相提供证明的工具。下面每一行都可以回到正文，比较两种具体用法。</p>
+        <ol class="connection-list" aria-label="跨学科问题与对应章节">
+          <li>
+            <div>
+              <h4>琴弦为什么能帮人算温度？</h4>
+              <p>力学和传热学的方程都要对空间求两次导数。选对振型，这一步就变成乘一个数。弦上看见的是振荡，环上看见的是衰减。换成鼓膜，边界形状还会改变允许的频率。</p>
+            </div>
+            <div class="connection-links">
+              <a href="#travelling">弦的本征函数</a>
+              <a href="#heat-balance">热方程的衰减率</a>
+              <a href="#trace-formula">从频率推断几何</a>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h4>抛硬币和模糊照片为什么都用卷积？</h4>
+              <p>把一步的概率分布平移到每个出发点，按出发概率加权。把一个亮点的光斑移到每个像素，按亮度加权。这两种加权求和在频域里都变成乘法。反过来做除法时，接近零的乘数会放大噪声。</p>
+            </div>
+            <div class="connection-links">
+              <a href="#mix-lab">同一条平均规则</a>
+              <a href="#random-walk">累加独立步长</a>
+              <a href="#ofdm">补偿通信中的回声</a>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h4>平均误差很小，局部还会出问题吗？</h4>
+              <p>重建一个跳变，误差可以集中在越来越窄的区域。研究级数收敛，要控制每个位置最坏的一次截断。设计信号，还可能要求所有位置的振幅都接近同一个值。两者都比算总能量多了一步。</p>
+            </div>
+            <div class="connection-links">
+              <a href="#gibbs">方波边缘的过冲</a>
+              <a href="#carleson">控制所有截断</a>
+              <a href="#littlewood">压低峰、填平谷</a>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h4>振动诊断和快速成像怎样共用小波？</h4>
+              <p>小波系数同时标明位置和尺度。沿时间找特别大的细节，可以定位机械冲击。沿图像找少数重要的边缘，可以在少测一些频率时，帮助挑出符合观测的图像。</p>
+            </div>
+            <div class="connection-links">
+              <a href="#scales">按尺度分配能量</a>
+              <a href="#bearing-lab">定位轴承冲击</a>
+              <a href="#compressed">从欠采样重建图像</a>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h4>数论里的“频率”指什么？</h4>
+              <p>平移一条复指数波，只多出一个相位。把奇数都乘以 3，模 4 的特征标也只多出一个正负号。更复杂的对称性需要矩阵表示。朗兰兹纲领研究的是，这样分解出来的自守表示怎样与代数方程的对称性对应。</p>
+            </div>
+            <div class="connection-links">
+              <a href="#dirichlet-primes">按余数分离素数</a>
+              <a href="#langlands">两次算出 −24</a>
+              <a href="#modularity">从曲线点数得到 −2</a>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h4>为什么研究波要先看几何？</h4>
+              <p>方向接近的波在一根细管内能保持相位接近。这些细管重叠的程度，影响许多波叠加后的强度。另一个方向上，把整数方程的解数写成波的高次平均，就能用频率所在曲线的几何性质来估计解数。</p>
+            </div>
+            <div class="connection-links">
+              <a href="#restriction">从球冠到细管</a>
+              <a href="#wave-2026">从波方程到挂谷</a>
+              <a href="#decoupling">用积分数出 15 组解</a>
+            </div>
+          </li>
+        </ol>
         <section class="sources" id="reading" aria-label="延伸阅读与参考文献">
           <h2>接下来读什么？</h2>
           <p>想沿着历史读下去，可以先看各章末尾的资料。想系统学会推导和计算，下面几本书各有合适的入口。</p>
           <ol class="refs">
+        <li><strong>先看今天的学科全貌。</strong>陶哲轩在<a href="https://www.math.ucla.edu/~tao/247a.1.06f/notes1.pdf#page=1">实变调和分析讲义的开篇</a>讨论怎样估计函数与算子的大小。詹姆斯·阿瑟的<a href="https://www.math.toronto.edu/arthur/pdf/52.pdf">《调和分析与群表示》</a>从对称性解释怎样分解函数。可以分别对照<a href="#bounds">矩形脉冲的尖峰</a>和<a href="#spherical">球面的温度场</a>。</li>
             <li><strong>从物理问题开始。</strong> Elias M. Stein 与 Rami Shakarchi，<em>Fourier Analysis: An Introduction</em>。先读弦和热方程，再看傅里叶级数。建议独立推一次<a href="#pluck">偏心拨弦</a>的系数。</li>
             <li><strong>沿着故事补直觉。</strong> T. W. Körner，<em>Fourier Analysis</em>。把书中的历史和应用与<a href="#convergence">第三章的收敛问题</a>对照，分清哪些陈述需要附加条件。</li>
             <li><strong>从圆周走向抽象群。</strong> Yitzhak Katznelson，<em>An Introduction to Harmonic Analysis</em>。适合已经熟悉积分和函数空间、希望深入<a href="#duality">特征标与对偶</a>的读者。</li>
@@ -2872,6 +3121,7 @@ for m, n in [(2, 4), (102, 104), (2, 3)]:
   <script defer src="js/kakeya-space.js"></script>
   <script defer src="examples/bearing_data.js"></script>
   <script defer src="js/bearing-lab.js"></script>
+  <script defer src="js/connections.js"></script>
   <script defer src="js/nav-controller.js"></script>
 </body>
 </html>

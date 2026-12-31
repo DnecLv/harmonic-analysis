@@ -784,8 +784,15 @@
   .settings { max-height: calc(100dvh - var(--topbar-h) - 16px); overflow-y: auto; }
 }
 
-@media (max-width: 365px) {
+/* Reserve space for the longest displayed lines at the largest reading size. */
+@media (max-width: 414px) {
   .essay .derivation-block, .essay .math-block { padding-inline: 8px; }
+  .essay :is(.math-block, .derivation-block) .katex-display {
+    font-size: min(0.92em, calc((100vw - 58px) / 16.25));
+  }
+}
+
+@media (max-width: 365px) {
   .essay .katex-display { font-size: 0.86em; }
   .essay .derivation-detail-body .katex-display { font-size: 0.96em; }
 }
@@ -802,5 +809,132 @@
   .study-legend { column-gap: 0.6rem; }
   .essay .case-heading { display: block; }
   .case-heading > span { margin-right: 0.8rem; }
+}
+
+#mode-pair-title { font: 650 0.95rem/1.5 var(--reading); color: var(--accent); }
+#mode-pair-plot { display: block; width: 100%; height: auto; background: var(--paper-deep); }
+#mode-pair-plot text { fill: var(--ink-soft); font: 14px var(--reading); }
+#mode-pair-plot text[text-anchor] { font: 600 14px var(--mono); }
+#mode-pair-plot #pair-string-factor { fill: var(--viridian); }
+#mode-pair-plot #pair-heat-factor { fill: var(--accent); }
+
+/* A single four-point model shared by diffusion, probability and filtering. */
+.mix-head, .mix-controls, .mix-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 0.9rem;
+  padding: 0.75rem 0;
+}
+.mix-head strong { font: 700 1.06rem/1.4 var(--display); }
+#mix-lab .lab-switch button { min-height: 38px; padding: 0.35rem 0.68rem; }
+.mix-plot { background: var(--paper-deep); }
+.mix-a { color: var(--viridian); }
+.mix-b { color: var(--accent); }
+.mix-key {
+  font: 0.86rem/1.45 var(--reading);
+  padding: 0.75rem 1rem 0.25rem;
+}
+#mix-unit { margin-right: auto; }
+.mix-key > span:not(:first-child) { display: flex; align-items: center; gap: 0.4rem; }
+.mix-key > span:not(:first-child)::before {
+  content: "";
+  width: 0.58rem;
+  height: 0.58rem;
+  border: 1.5px solid currentColor;
+}
+.mix-key .mix-a::before { background: currentColor; border-radius: 50%; }
+#mix-plot {
+  display: block;
+  width: 100%;
+  height: clamp(138px, 29cqw, 190px);
+  font: 0.8rem var(--mono);
+}
+.mix-grid { stroke: var(--hairline); fill: none; }
+.mix-grid text { stroke: none; fill: var(--muted); text-anchor: end; }
+#mix-plot polyline, #mix-plot rect { stroke: currentColor; fill: none; stroke-width: 2; }
+#mix-plot circle { fill: currentColor; }
+#mix-plot .mix-b polyline { stroke-dasharray: 6 5; }
+.mix-plot table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  font: 0.89rem/1.5 var(--mono);
+  text-align: center;
+}
+.mix-plot th { padding: 0.25rem 0; font: 500 0.85rem/1.5 var(--reading); }
+.mix-plot tr > :first-child { width: 52px; }
+.mix-plot thead { color: var(--muted); border-bottom: 1px solid var(--hairline); }
+.mix-plot tbody tr:last-child > * { padding-bottom: 0.65rem; }
+.mix-controls label { flex: 1 1 14rem; }
+#mix-value { min-width: 3.5ch; }
+.mix-factors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  padding: 0.72rem 0;
+  border-block: 1px solid var(--hairline);
+}
+.mix-factors span { display: grid; justify-items: center; gap: 0.2rem; }
+.mix-factors span + span { border-left: 1px solid var(--hairline); }
+.mix-factors svg { width: 62px; height: 28px; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 3; fill: none; }
+.mix-factors .mix-kept { stroke: var(--viridian); stroke-width: 2; stroke-dasharray: none; }
+.mix-factors b { font: 600 0.97rem/1.35 var(--mono); color: var(--viridian); }
+#mix-reading { min-height: 3.4em; }
+@container lab (max-width: 467px) {
+  #mix-lab .lab-switch { flex: 1 1 100%; }
+  #mix-lab .lab-switch button { flex: 1; padding-inline: 0.25rem; min-height: 42px; }
+  .mix-plot table { font-size: 0.8rem; }
+  .mix-controls { gap: 0.35rem; }
+}
+
+/* Keep the comparison in the reading measure and its examples in the margin. */
+.connection-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: var(--study-width);
+}
+.connection-list li {
+  display: grid;
+  row-gap: 0.52rem;
+  padding: 1.05rem 0;
+  border-top: 1px solid var(--hairline);
+}
+.connection-list li:first-child { border-top-color: var(--ink); }
+.connection-list h4 {
+  margin: 0 0 0.36rem;
+  font: 650 1.03em/1.55 var(--display);
+  text-wrap: balance;
+}
+.connection-list p { margin: 0; color: var(--ink-soft); font-size: 0.93em; }
+.connection-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 0 1.05rem;
+  color: var(--accent);
+  font: 0.93rem/1.6 var(--reading);
+}
+.connection-links a {
+  color: inherit;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-underline-offset: 4px;
+}
+.connection-links a:hover { color: var(--ink); }
+@media (min-width: 1040px) {
+  .connection-list { width: 100%; }
+  .connection-list li {
+    grid-template-columns: var(--prose-width) var(--note-width);
+    column-gap: var(--note-gap);
+  }
+  .connection-links { display: grid; align-content: start; }
+  .connection-links a { min-height: 36px; }
 }
 
