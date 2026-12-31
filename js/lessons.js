@@ -38,10 +38,29 @@
     const W=()=>min(760,max(290,round(upper.getBoundingClientRect().width)));
     const left=34, end=16;
     const buttons=el.querySelectorAll('.jump-order button');
-    buttons.forEach((button,i)=>button.addEventListener('click',()=>{
-      if(i)order.stepUp();else order.stepDown();
-      order.dispatchEvent(new Event('input',{bubbles:true}));
-    }));
+    buttons.forEach((button,i)=>{
+      button.addEventListener('click',()=>{
+        if(i)order.stepUp();else order.stepDown();
+        order.dispatchEvent(new Event('input',{bubbles:true}));
+      });
+      // Some touch browsers suppress the click right after a fast swipe.
+      // Claim a single tap on release, leaving all other input native.
+      let start=null;
+      button.addEventListener('touchstart',e=>{
+        start=e.touches.length===1 ? e.touches[0] : null;
+      },{passive:true});
+      button.addEventListener('touchcancel',()=>{start=null;});
+      button.addEventListener('touchend',e=>{
+        const from=start, to=e.changedTouches[0];
+        start=null;
+        if(!from || button.disabled || !e.cancelable || e.touches.length ||
+           from.identifier!==to.identifier ||
+           Math.hypot(to.clientX-from.clientX,to.clientY-from.clientY)>10 ||
+           document.elementFromPoint(to.clientX,to.clientY)!==button)return;
+        e.preventDefault();
+        button.click();
+      },{passive:false});
+    });
     controls(el,(heat,probe,mark,N,offset)=>{
       buttons[0].disabled=N===0;
       buttons[1].disabled=N===limitN;
@@ -134,14 +153,28 @@
         order.dispatchEvent(new Event('input',{bubbles:true}));
       }
     }
+    // A vertical swipe on the plot scrolls the page without changing N.
+    let start=null;
+    const moved=(x,y)=>start && Math.hypot(x-start.x,y-start.y)>5;
     lower.addEventListener('pointerdown',e=>{
       if(e.button!==0 || !e.isPrimary)return;
       lower.setPointerCapture(e.pointerId);
-      scrub(e);
+      if(e.pointerType==='touch')start={x:e.clientX,y:e.clientY};
+      else scrub(e);
     });
     lower.addEventListener('pointermove',e=>{
-      if(lower.hasPointerCapture(e.pointerId))scrub(e);
+      if(!lower.hasPointerCapture(e.pointerId))return;
+      if(start && (!moved(e.clientX,e.clientY) ||
+          abs(e.clientX-start.x)<abs(e.clientY-start.y)))return;
+      scrub(e);
     });
+    lower.addEventListener('pointerup',e=>{
+      if(e.isPrimary && start) {
+        if(!moved(e.clientX,e.clientY))scrub(e);
+        start=null;
+      }
+    });
+    lower.addEventListener('pointercancel',()=>{start=null;});
   }
   jumpExperiment();
 
