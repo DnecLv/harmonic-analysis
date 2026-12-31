@@ -6,6 +6,19 @@
 
 初次阅读可以先看[今天的调和分析研究什么](https://dneclv.github.io/harmonic-analysis/#modern)。也可以从[六个跨学科问题](https://dneclv.github.io/harmonic-analysis/#connections)出发，对照物理、数论、几何和工程中相同的数学方法。
 
+## 例子、图示与推导
+
+打开[学习目录](https://dneclv.github.io/harmonic-analysis/#learning-index)，可以按主题查阅 54 组例子、图示与推导。在搜索框里输入“跳跃点”“卷积”或“小波”，切换上方三个选项，就能直接读到同一个问题的不同部分。
+
+以[冷热交界处的温度](https://dneclv.github.io/harmonic-analysis/#dirichlet)为例，先把 80 度的热区缩到铁环的三分之一。整圈平均为 40 度，为什么用傅里叶级数重建，交界处的读数却趋于 50 度？
+
+1. 在[互动图](https://dneclv.github.io/harmonic-analysis/#jump-lab)上逐阶相加，试着只改交界处那一点的记录。
+2. [手算前两阶](https://dneclv.github.io/harmonic-analysis/#jump-sum)，对照图中的 56.54 度和 48.27 度。
+3. 展开[狄利克雷收敛定理的推导](https://dneclv.github.io/harmonic-analysis/#dirichlet-proof)，比较积分中轴上方和下方的面积，看等距的两个位置怎样配对。
+4. 回到[半圈热的情形](https://dneclv.github.io/harmonic-analysis/#series-example)，比较热区中心和交界处的读数。
+
+也可以试试[移动的窄条](https://dneclv.github.io/harmonic-analysis/#moving-example)、[从三个方向给两个亮点计数](https://dneclv.github.io/harmonic-analysis/#ct-example)、[小波怎样保留突变](https://dneclv.github.io/harmonic-analysis/#haar-example)和[为什么偶数频点分不清两个亮点](https://dneclv.github.io/harmonic-analysis/#sparse-example)。部分进阶推导只解释一个特例或证明中的关键一步，相关章节给出了进一步阅读的出处。
+
 ## 场景图解
 
 展开侧栏里的[场景图解](https://dneclv.github.io/harmonic-analysis/#scene-index)，可以逐一跳到八章中的 25 幅插图。

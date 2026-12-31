@@ -304,7 +304,9 @@
     put('series-x',where);put('series-original',fmt(target(angle)));put('series-summed',reading);
     put('series-error',error.toFixed(4));put('series-order',String(n));
     put('series-tip', count+' 个非零谐波，末端高度 '+reading);
-    put('series-observation',description());
+    const inDegrees=wave==='square' ?
+      '原温度 '+(50+30*target(angle)).toFixed(0)+' °C，部分和折合 '+(50+30*value(angle)).toFixed(2)+' °C。' : '';
+    put('series-observation',inDegrees+description());
     const coeff=$('series-term');
     const bits=n?['第 '+n+' 阶', 'a = '+fmt(a[n]),'b = '+fmt(b[n]), '此处贡献 '+fmt(term(n,angle))]:
       ['常数项','a₀ = '+fmt(a[0]),'全周期的平均值'];

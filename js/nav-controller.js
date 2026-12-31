@@ -293,12 +293,19 @@
     }
 
     // Browsing an index must not change the article's fragment or scroll offset.
-    // Direct links to #timeline and #practice-index still open the right group.
+    // Direct links to an index still open the right group.
     document.addEventListener('click', function (evt) {
       var link = evt.target.closest('a[href^="#"]');
       if (!link || evt.defaultPrevented || evt.ctrlKey || evt.metaKey || evt.shiftKey || evt.altKey) return;
       if (link.classList.contains('index-shortcut')) evt.preventDefault();
       var target = openTarget(link.hash, link);
+      // A long jump can pass dozens of diagrams. Keep the browser's native
+      // URL and history handling, but skip the animation for this navigation.
+      if (target && Math.abs(target.getBoundingClientRect().top) > 2 * window.innerHeight &&
+          !htmlEl.style.scrollBehavior) {
+        htmlEl.style.scrollBehavior = 'auto';
+        requestAnimationFrame(function () { htmlEl.style.removeProperty('scroll-behavior'); });
+      }
       if (target && link.hash === window.location.hash) target.scrollIntoView();
     });
     window.addEventListener('hashchange', function () {
